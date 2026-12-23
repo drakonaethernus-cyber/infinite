@@ -77,7 +77,7 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.width(280.dp).height(185.dp).clip(Radius.panelShape))
-                Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
+                Text(appName, style = Type.display.copy(fontSize = androidx.compose.ui.unit.TextUnit(40f, androidx.compose.ui.unit.TextUnitType.Sp)), color = palette.ink, maxLines = 1)
                 Box(Modifier.width(36.dp).height(3.dp).background(palette.accent))
             }
             Row(Modifier.align(Alignment.TopEnd)) {
