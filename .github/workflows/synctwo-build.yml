@@ -53,10 +53,10 @@ jobs:
           "$BT/zipalign" -f -p 4 stripped.apk aligned.apk
           "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out "$APK" aligned.apk
           ls -lh "$APK"
-      - name: Publish APK to synctwo-latest release
+      - name: Publish APK to infinite-latest release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk infinite-play.apk
-          gh release view synctwo-latest >/dev/null 2>&1 || gh release create synctwo-latest --title "SyncTwo (mais recente)" --notes "Build automatica do SyncTwo."
-          gh release upload synctwo-latest infinite-play.apk --clobber
+          gh release view infinite-latest >/dev/null 2>&1 || gh release create infinite-latest --title "Infinite Play (mais recente)" --notes "Build automática do Infinite Play."
+          gh release upload infinite-latest infinite-play.apk --clobber
