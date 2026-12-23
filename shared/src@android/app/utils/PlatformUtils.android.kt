@@ -88,12 +88,7 @@ actual val httpClient: HttpClient by lazy {
 }
 
 /** Media player engines on Android: ExoPlayer, mpv and KitePlayer. */
-actual val availablePlatformPlayerEngines: List<PlayerEngine> = buildList {
-    add(ExoEngine)
-    add(MpvEngine)
-    // One KitePlayer entry: the renderer (native view or pure Compose) is a toggle in the room.
-    add(KiteEngine(AndroidKiteMediaResolver))
-}
+actual val availablePlatformPlayerEngines: List<PlayerEngine> = listOf(MpvEngine)
 
 actual fun RoomViewmodel.instantiateNetworkManager(): NetworkManager {
     val preferredEngine = NETWORK_ENGINE.value()
