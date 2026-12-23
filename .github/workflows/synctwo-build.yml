@@ -41,6 +41,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk synctwo.apk
+          cp build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk infinite-play.apk
           gh release view synctwo-latest >/dev/null 2>&1 || gh release create synctwo-latest --title "SyncTwo (mais recente)" --notes "Build automatica do SyncTwo."
-          gh release upload synctwo-latest synctwo.apk --clobber
+          gh release upload synctwo-latest infinite-play.apk --clobber
