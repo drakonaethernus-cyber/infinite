@@ -46,7 +46,7 @@
     <string name="connect_server_pick_error">Escolha um servidor primeiro.</string>
     <string name="connect_choose_video_engine">Motor de vídeo</string>
     <string name="connect_username_tooltip">Qualquer nome que você quiser. É o que os outros veem.</string>
-    <string name="connect_roomname_tooltip">Amigos que entram com o mesmo nome de sala ficam sincronizados.</string>
+    <string name="connect_roomname_tooltip">Coloque o mesmo nome de sala de quem vai assistir com você, salve e toque em Entrar na sala.</string>
     <string name="connect_button_join">Entrar na sala</string>
     <string name="connect_button_saveshortcut">Salvar como atalho na tela inicial</string>
     <string name="home_shortcut_explain">Salvar esta configuração como atalho na tela inicial</string>

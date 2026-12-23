@@ -46,7 +46,7 @@
     <string name="connect_server_pick_error">Pick a server first.</string>
     <string name="connect_choose_video_engine">Video engine</string>
     <string name="connect_username_tooltip">Any name you like. It is what others see.</string>
-    <string name="connect_roomname_tooltip">Friends who enter the same room name sync together.</string>
+    <string name="connect_roomname_tooltip">Use the same room name as whoever will watch with you, save, then tap Join room.</string>
     <string name="connect_button_join">Join room</string>
     <string name="connect_button_saveshortcut">Save as home shortcut</string>
     <string name="home_shortcut_explain">Save this setup as a home screen shortcut</string>
