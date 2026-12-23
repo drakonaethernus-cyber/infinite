@@ -34,6 +34,10 @@ jobs:
           pip install --quiet pillow
           python3 scripts/make_icons.py
 
+      - name: Fixed debug signing key
+        run: |
+          mkdir -p ~/.android
+          base64 -d androidApp/infinite-debug.keystore.b64 > ~/.android/debug.keystore
       - name: Build debug APK
         run: ./kotlin build -m androidApp -p android
 
