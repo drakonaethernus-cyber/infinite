@@ -1071,8 +1071,8 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
         modifier
             .height(168.dp)
             .clip(Radius.panelShape)
-            .background(Color(0xFF0A0A0A))
-            .border(Space.hair, Color.White.copy(alpha = 0.08f), Radius.panelShape)
+            .background(p.panel)
+            .border(Space.hair, p.ink.copy(alpha = 0.08f), Radius.panelShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.gutter),
     ) {
@@ -1080,9 +1080,9 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
             Spacer(Modifier.weight(1f))
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = p.inkFaint, modifier = Modifier.size(Space.glyph))
         }
-        Icon(icon, contentDescription = null, tint = Color(0xFFE53935), modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
+        Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(Space.gap))
-        Text(title, style = Type.label, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Text(title, style = Type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
         Text(value, style = Type.value, color = p.inkDim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
     }
 }
