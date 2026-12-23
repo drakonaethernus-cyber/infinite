@@ -50,6 +50,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.MeetingRoom
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.Lan
@@ -566,16 +567,8 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                 if (error == null) globalViewmodel.viewModelScope.launch(Dispatchers.Default) { viewmodel.joinRoom(currentConfig()) }
                             },
                             // A TV launcher cannot pin a shortcut, so a TV shows no shortcut key.
-                            onSaveShortcut = if (platform == Platform.Desktop || platform == Platform.Web || television) null else {
-                                {
-                                    error = validate()
-                                    if (error == null) {
-                                        with(platformCallback) { viewmodel.onSaveConfigShortcut(currentConfig()) }
-                                        viewmodel.snackItAsync(shortcutSaved)
-                                    }
-                                }
-                            },
-                            recents = if (rememberInfo) recents else emptyList(),
+                            onSaveShortcut = null,
+                            recents = emptyList(),
                             onPickRecent = { entry ->
                                 if (!entry.hasPassword) {
                                     globalViewmodel.viewModelScope.launch(Dispatchers.Default) { viewmodel.joinRoom(entry.toJoinConfig().sanitised()) }
@@ -654,7 +647,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                 }
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
                                     HomeCard(
-                                        Icons.Filled.Dns,
+                                        Icons.Filled.Storage,
                                         strings.connectServer,
                                         when (mode) {
                                             ServerMode.Official -> strings.connectOfficial
@@ -833,7 +826,7 @@ private fun ShortcutKey(onSave: () -> Unit) {
                 .height(Space.touchMin)
                 .clip(Radius.controlShape)
                 // Opaque, so the explanation stays readable over the join key.
-                .background(p.accent.copy(alpha = 0.07f))
+                .background(if (LocalTheme.current.name == "Infinite") p.ink.copy(alpha = 0.06f) else p.accent.copy(alpha = 0.10f))
                 .border(Space.hair, if (expanded) p.accent else p.rule, Radius.controlShape)
                 .clickable(interactionSource = source, indication = null, role = Role.Button) {
                     Feedback.tick()
@@ -1070,13 +1063,13 @@ private fun JoinError.message(s: AppStrings): String = when (this) {
 private enum class HomePage { None, User, Room, Server, Engine }
 
 @Composable
-private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, zombie: DrawableResource? = null, cardHeight: Int = 210, wide: Boolean = false, onClick: () -> Unit) {
+private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, zombie: DrawableResource? = null, cardHeight: Int = 185, wide: Boolean = false, onClick: () -> Unit) {
     val p = palette
     Column(
         modifier
             .height(cardHeight.dp)
             .clip(Radius.panelShape)
-            .background(p.accent.copy(alpha = 0.07f))
+            .background(if (LocalTheme.current.name == "Infinite") p.ink.copy(alpha = 0.06f) else p.accent.copy(alpha = 0.10f))
             .border(Space.hair, p.accent.copy(alpha = 0.35f), Radius.panelShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.gutter),

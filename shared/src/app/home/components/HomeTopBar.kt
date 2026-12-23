@@ -2,6 +2,7 @@ package app.home.components
 
 import app.uicomponents.LocalWindowControls
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,6 +78,7 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
             ) {
                 Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.width(210.dp).height(140.dp).clip(Radius.panelShape))
                 Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
+                Box(Modifier.width(36.dp).height(3.dp).background(palette.accent))
             }
             Row(Modifier.align(Alignment.TopEnd)) {
                 GlyphButton(Icons.Outlined.Lightbulb, name = strings.tipsDidYaKnow) { onTips() }
