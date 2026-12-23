@@ -33,6 +33,7 @@ jobs:
         run: |
           pip install --quiet pillow
           python3 scripts/make_icons.py
+          base64 -d androidApp/logo_infinite.b64 > shared/composeResources/drawable/infinite_logo.png
 
       - name: Fixed debug signing key
         run: |
