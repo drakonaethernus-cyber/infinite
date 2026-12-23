@@ -96,6 +96,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import app.LocalGlobalViewmodel
+import app.LocalTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import syncplaymobile.shared.generated.resources.Res
+import syncplaymobile.shared.generated.resources.zombie_room
+import syncplaymobile.shared.generated.resources.zombie_server
+import syncplaymobile.shared.generated.resources.zombie_user
 import app.Screen
 import app.home.components.HomeEnginePicker
 import app.home.components.HomeTopBar
@@ -642,8 +649,8 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                         ) {
                             if (page == HomePage.None) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-                                    HomeCard(Icons.Filled.Person, "Usuário", username, Modifier.weight(1f)) { page = HomePage.User }
-                                    HomeCard(Icons.Filled.MeetingRoom, "Sala", room, Modifier.weight(1f)) { page = HomePage.Room }
+                                    HomeCard(Icons.Filled.Person, "Usuário", username, Modifier.weight(1f), zombie = Res.drawable.zombie_user) { page = HomePage.User }
+                                    HomeCard(Icons.Filled.MeetingRoom, "Sala", room, Modifier.weight(1f), zombie = Res.drawable.zombie_room) { page = HomePage.Room }
                                 }
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
                                     HomeCard(
@@ -655,7 +662,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                             ServerMode.Host -> strings.connectHostMine
                                             null -> strings.connectServerPickNote
                                         },
-                                        Modifier.weight(1f),
+                                        Modifier.weight(1f), zombie = Res.drawable.zombie_server, cardHeight = 128,
                                     ) { page = HomePage.Server }
                                 }
                                 Spacer(Modifier.weight(1f))
@@ -1064,11 +1071,11 @@ private fun JoinError.message(s: AppStrings): String = when (this) {
 private enum class HomePage { None, User, Room, Server, Engine }
 
 @Composable
-private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, zombie: DrawableResource? = null, cardHeight: Int = 168, onClick: () -> Unit) {
     val p = palette
     Column(
         modifier
-            .height(168.dp)
+            .height(cardHeight.dp)
             .clip(Radius.panelShape)
             .background(p.ground)
             .border(Space.hair, p.ink.copy(alpha = 0.08f), Radius.panelShape)
@@ -1079,7 +1086,11 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
             Spacer(Modifier.weight(1f))
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = p.inkFaint, modifier = Modifier.size(Space.glyph))
         }
-        Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
+        if (zombie != null && LocalTheme.current.name == "Zumbi") {
+            androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(64.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
+        } else {
+            Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
+        }
         Spacer(Modifier.height(Space.gap))
         Text(title, style = Type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
         Text(value, style = Type.value, color = p.inkDim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))

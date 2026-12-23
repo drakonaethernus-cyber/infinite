@@ -3,6 +3,7 @@ package app.home.components
 import app.uicomponents.LocalWindowControls
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -66,35 +67,22 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
     ThemeMenu(themeOpen, onDismiss = { themeOpen = false })
 
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)))) {
-        Row(
-            modifier = Modifier.fillMaxWidth().windowInsetsPadding(LocalWindowControls.current).padding(start = Space.gutter, end = Space.gapTight),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // The logo is a button: it opens About, which holds the way into solo mode. So a
-            // remote or a keyboard shows the focus ring on it.
-            Spacer(Modifier.weight(1f))
+        Box(Modifier.fillMaxWidth().windowInsetsPadding(LocalWindowControls.current).padding(horizontal = Space.gapTight)) {
             val logoSource = remember { MutableInteractionSource() }
-            Row(
-                modifier = Modifier
-                    .clip(Radius.controlShape)
+            Column(
+                modifier = Modifier.align(Alignment.TopCenter).clip(Radius.controlShape)
                     .clickable(interactionSource = logoSource, indication = null, role = Role.Button) { aboutOpen.value = true }
-                    .controlStates(logoSource, Radius.controlShape)
-                    .padding(horizontal = Space.gapTight),
-                verticalAlignment = Alignment.CenterVertically,
+                    .controlStates(logoSource, Radius.controlShape).padding(horizontal = Space.gapTight),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(
-                        painter = painterResource(Res.drawable.infinite_logo),
-                        contentDescription = null,
-                        modifier = Modifier.size(96.dp).clip(Radius.panelShape),
-                    )
-                    Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
-                }
+                Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.size(110.dp).clip(Radius.panelShape))
+                Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
             }
-            Spacer(Modifier.weight(1f))
-            GlyphButton(Icons.Outlined.Lightbulb, name = strings.tipsDidYaKnow) { onTips() }
-            GlyphButton(Icons.Outlined.Palette, name = strings.themePopupSelectATheme) { themeOpen = true }
-            GlyphButton(SettingsGlyph, name = strings.settingsTitle) { globalViewmodel.backstack.add(Screen.Settings()) }
+            Row(Modifier.align(Alignment.TopEnd)) {
+                GlyphButton(Icons.Outlined.Lightbulb, name = strings.tipsDidYaKnow) { onTips() }
+                GlyphButton(Icons.Outlined.Palette, name = strings.themePopupSelectATheme) { themeOpen = true }
+                GlyphButton(SettingsGlyph, name = strings.settingsTitle) { globalViewmodel.backstack.add(Screen.Settings()) }
+            }
         }
     }
 }
