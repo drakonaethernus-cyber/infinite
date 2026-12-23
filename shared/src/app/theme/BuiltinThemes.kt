@@ -23,6 +23,21 @@ val INFINITE = SaveableTheme(
     syncplayGradients = false
 )
 
+/** Cyberpunk: deep blue-black, cyan accent and magenta secondary. */
+val CYBERPUNK = SaveableTheme(
+    name = "Cyberpunk",
+    primaryColor = Color(0xFF00E5FF).toArgb(),
+    secondaryColor = Color(0xFFFF2E88).toArgb(),
+    tertiaryColor = Color(0xFF7C4DFF).toArgb(),
+    neutralColor = Color(0xFF050A14).toArgb(),
+    neutralVariantColor = Color(0xFF0A1428).toArgb(),
+    contrast = 0.0,
+    isDark = true,
+    isAMOLED = true,
+    style = PaletteStyle.Neutral,
+    syncplayGradients = false
+)
+
 /** The former default theme: the Trinity brand colors (ultraviolet, orchid, coral) seed a dark scheme. */
 val TRINITY = SaveableTheme(
     name = "Violet",
