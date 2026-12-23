@@ -1094,7 +1094,7 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
             }
         } else {
             if (zombie != null && LocalTheme.current.name == "Zumbi") {
-                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(120.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
+                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(92.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
             } else {
                 Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(64.dp).align(Alignment.CenterHorizontally))
             }
