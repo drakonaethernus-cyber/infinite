@@ -25,17 +25,17 @@
     <string name="room_tv_videos_title">Videos on this device</string>
     <string name="room_tv_videos_loading">Reading the video library…</string>
     <string name="room_tv_videos_empty">No videos on this device.</string>
-    <string name="room_tv_videos_permission">Synkplay needs permission to list the videos on this device.</string>
+    <string name="room_tv_videos_permission">Infinite Play needs permission to list the videos on this device.</string>
     <string name="room_tv_videos_empty_hint">Copy a video onto this device, then open this list again.</string>
     <string name="room_tv_videos_allow">Allow access</string>
     <!-- Local network: Android 17 asks for a permission that it names "Nearby devices". -->
     <string name="local_network_title">Local network access</string>
-    <string name="local_network_join">This server is on your local network. From Android 17, Synkplay needs the \u201CNearby devices\u201D permission to reach it.</string>
-    <string name="local_network_host">From Android 17, Synkplay needs the \u201CNearby devices\u201D permission so that people on the same network can join your server.</string>
-    <string name="local_network_media">This link is on your local network. From Android 17, Synkplay needs the \u201CNearby devices\u201D permission to open it.</string>
-    <string name="local_network_next">Android asks you next. Synkplay uses the permission for the local network only.</string>
+    <string name="local_network_join">This server is on your local network. From Android 17, Infinite Play needs the \u201CNearby devices\u201D permission to reach it.</string>
+    <string name="local_network_host">From Android 17, Infinite Play needs the \u201CNearby devices\u201D permission so that people on the same network can join your server.</string>
+    <string name="local_network_media">This link is on your local network. From Android 17, Infinite Play needs the \u201CNearby devices\u201D permission to open it.</string>
+    <string name="local_network_next">Android asks you next. Infinite Play uses the permission for the local network only.</string>
     <string name="local_network_continue">Continue</string>
-    <string name="local_network_refused">Android blocks the local network for Synkplay. To allow it, open the system settings of Synkplay, then Permissions, and allow \u201CNearby devices\u201D.</string>
+    <string name="local_network_refused">Android blocks the local network for Infinite Play. To allow it, open the system settings of Infinite Play, then Permissions, and allow \u201CNearby devices\u201D.</string>
     <string name="local_network_open_settings">Open settings</string>
 
     <!-- Home Screen -->
@@ -128,7 +128,7 @@
     <string name="setting_keep_sound_away_title">Keep the sound in the background</string>
     <string name="setting_keep_sound_away_summary">When you lock the phone or leave the app, the room keeps playing its sound here. This phone then follows the room and never pauses or moves it. Video stops while you are away.</string>
     <!-- %1$s is a room name. The invite link follows on the next line. -->
-    <string name="room_share_invite_message">Join me in %1$s on Synkplay:</string>
+    <string name="room_share_invite_message">Join me in %1$s on Infinite Play:</string>
     <!-- %1$s lists the words for name, size and duration, joined with commas. -->
     <string name="room_file_mismatch_warning_core">Your file differs in the following way(s): %1$s</string>
     <!-- %1$s is a user name. -->
@@ -164,7 +164,7 @@
     <string name="room_connection_failed_name">Connection with server failed. The server name was not found.</string>
     <string name="room_connection_failed_refused">Connection with server failed. The server refused the connection.</string>
     <string name="room_connection_failed_timeout">Connection with server failed. The server did not answer in time.</string>
-    <string name="room_connection_failed_local_network">Connection with server failed. Android blocks the local network for Synkplay. Allow \u201CNearby devices\u201D for Synkplay in the system settings.</string>
+    <string name="room_connection_failed_local_network">Connection with server failed. Android blocks the local network for Infinite Play. Allow \u201CNearby devices\u201D for Infinite Play in the system settings.</string>
     <string name="room_status_failure_name">Name not found</string>
     <string name="room_status_failure_refused">Refused</string>
     <string name="room_status_failure_timeout">No answer</string>
@@ -340,7 +340,7 @@
     <string name="setting_erase_shortcuts_dialog">Do you really wish to erase all existing shortcuts ?</string>
     <string name="setting_display_language_title">Display language</string>
     <string name="setting_display_language_system">System language</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="setting_display_language_summry">Select your language of choice with which %1$s is displayed.</string>
     <string name="setting_language_no_preference">No preference</string>
     <string name="setting_audio_default_language_title">Preferred audio language</string>
@@ -624,7 +624,7 @@
     <!-- %1$s is a version number, such as 0.25.0. -->
     <string name="about_version_value">Version %1$s</string>
     <string name="about_author">Built by yuroyami</string>
-    <string name="about_blurb">Watch anything in sync with friends, wherever they are. Synkplay keeps everyone\u2019s playback lined up to the moment, so a pause here is a pause there.</string>
+    <string name="about_blurb">Watch anything in sync with friends, wherever they are. Infinite Play keeps everyone\u2019s playback lined up to the moment, so a pause here is a pause there.</string>
     <string name="about_independent">An independent client for the Syncplay protocol, with thanks to the maintainers who made it open.</string>
     <string name="about_website">syncplay.pl</string>
 
@@ -743,7 +743,7 @@
     <string name="room_link_play_anyway">Play anyway</string>
     <string name="room_link_paste">Paste</string>
     <string name="media_folders">Media folders</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="media_folders_brief">%1$s looks in these folders for a file a shared playlist names. Small folders are faster.</string>
     <string name="media_folders_empty">No folders yet.</string>
     <string name="media_folder_counting">Counting files…</string>
@@ -775,7 +775,7 @@
     <string name="server_host_port_taken">Port %1$d is taken</string>
     <string name="server_host_log_errors_only">Errors only</string>
     <string name="server_host_ios_paused">Hosting pauses while the app is in the background.</string>
-    <string name="server_host_local_network_blocked">Android blocks the local network for Synkplay, so people on the same network cannot join. Allow \u201CNearby devices\u201D for Synkplay in the system settings.</string>
+    <string name="server_host_local_network_blocked">Android blocks the local network for Infinite Play, so people on the same network cannot join. Allow \u201CNearby devices\u201D for Infinite Play in the system settings.</string>
     <string name="server_host_config">Configuration</string>
     <string name="server_host_password_detail">Stored as typed, like the join password.</string>
     <!-- Home (design overhaul) -->
@@ -855,7 +855,7 @@
     <string name="connect_custom_tip">The address and port the host gave you. Official servers are syncplay.pl on ports 8995 to 8999; a friend hosting from this app shares an address like 192.168.1.20:8999. Add the password only if the host set one.</string>
     <string name="engine_desc_exoplayer">Google's Media3 player, part of Android. Video is decoded by the device's own hardware. Comes with a tiny audio-only FFmpeg enhancer to play all types of audio files.</string>
     <string name="engine_desc_mpv">libmpv (the engine inside desktop mpv) powered by the full FFmpeg engine with dav1d and libass. Uses the device's hardware decoder when it can and software when it must. The pick for anime and MKV rips and probably everything else.</string>
-    <string name="engine_desc_kiteplayer">Written by Synkplay's own developer on the full FFmpeg, with dav1d and libass. Designed to match mpv in terms of features and performance. Still experimental: if something looks off, switch engine.</string>
+    <string name="engine_desc_kiteplayer">Written by Infinite Play's own developer on the full FFmpeg, with dav1d and libass. Designed to match mpv in terms of features and performance. Still experimental: if something looks off, switch engine.</string>
     <string name="engine_desc_avplayer">Apple's own player, decoding on the device's chips. Very light on the battery, but it plays only what iOS itself plays: MP4, MOV and HLS.</string>
     <string name="engine_desc_vlckit">VideoLAN's libVLC 4: FFmpeg decoders, VideoToolbox hardware, dav1d and libass. Plays almost anything. The iOS default.</string>
     <string name="engine_can_chapters">Chapters</string>
@@ -904,7 +904,7 @@
     <string name="server_log_listener_failed">Stopped accepting connections: %1$s</string>
     <!-- %1$s is the reason, in English. -->
     <string name="server_log_stop_failed">Could not stop: %1$s</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="server_notification_title">%1$s server</string>
     <string name="server_notification_channel_description">Shows while you are hosting a server</string>
     <string name="room_volume_label">Volume</string>
@@ -1003,7 +1003,7 @@
     <!-- %1$s is the name of a member who talks now. It shows on the talk button. -->
     <string name="voice_talking">%1$s is talking</string>
     <string name="voice_settings">Voice settings</string>
-    <string name="voice_microphone_refused">Synkplay cannot use the microphone. Allow the microphone for Synkplay in the system settings, then choose Talk again.</string>
+    <string name="voice_microphone_refused">Infinite Play cannot use the microphone. Allow the microphone for Infinite Play in the system settings, then choose Talk again.</string>
     <string name="voice_microphone_failed">The microphone did not start, so voice is back to Listen.</string>
     <string name="voice_speaker_failed">The sound output for voice did not start. Voice tries again when you change its mode.</string>
     <string name="voice_unavailable_chat_off">This server has chat turned off. Voice needs chat to connect.</string>
@@ -1042,14 +1042,14 @@
     <string name="voice_setting_servers_note">These servers tell the app its public address. Write each one as host:port, with a space between servers.</string>
     <string name="voice_desktop_key">Hold the ` key to talk.</string>
     <string-array name="tips">
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>For shared playlists to work, %1$s needs to know where your media files are stored. Add your media folders in 'Settings > General > Media Directories for Shared Playlist'.</item>
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>Want to use the video player solo? Select a player, tap the %1$s logo above, then choose 'Offline Mode'.</item>
         <item>You can always reset settings to their default states by going to 'Settings -> Advanced -> Reset to Default'</item>
         <item>Joining the same room repeatedly? Save it as a shortcut on your device for one-tap access by clicking the small button next to 'Join Room'.</item>
         <item>Each player has different strengths. If one doesn't work well with your video format, try another.</item>
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>Paste a link to a video under Add Media, and %1$s plays it for the whole room.</item>
         <item>If you want to minimize the room temporarily without leaving, you can go into "Picture-in-Picture" mode where the screen is a small floating screen above other apps.</item>
     </string-array>

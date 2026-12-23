@@ -189,7 +189,7 @@ settings@wasmJs:
 plugins:
   app-config:
     enabled: true
-    appName: Synkplay
+    appName: Infinite Play
     # The app version for every platform. After a change, run `./kotlin do syncAppVersion`.
     version: 0.28.0
     rebuild: 2

@@ -25,16 +25,16 @@
     <string name="room_tv_videos_title">مقاطع الفيديو على هذا الجهاز</string>
     <string name="room_tv_videos_loading">جارٍ قراءة مكتبة الفيديو…</string>
     <string name="room_tv_videos_empty">لا توجد مقاطع فيديو على هذا الجهاز.</string>
-    <string name="room_tv_videos_permission">يحتاج Synkplay إلى إذن لعرض مقاطع الفيديو على هذا الجهاز.</string>
+    <string name="room_tv_videos_permission">يحتاج Infinite Play إلى إذن لعرض مقاطع الفيديو على هذا الجهاز.</string>
     <string name="room_tv_videos_empty_hint">انسخ مقطع فيديو إلى هذا الجهاز، ثم افتح هذه القائمة مرة أخرى.</string>
     <string name="room_tv_videos_allow">السماح بالوصول</string>
     <string name="local_network_title">الوصول إلى الشبكة المحلية</string>
-    <string name="local_network_join">هذا الخادم موجود على شبكتك المحلية. بدءًا من Android 17، يحتاج Synkplay إلى إذن «الأجهزة المجاورة» للوصول إليه.</string>
-    <string name="local_network_host">بدءًا من Android 17، يحتاج Synkplay إلى إذن «الأجهزة المجاورة» حتى يتمكن الأشخاص على نفس الشبكة من الانضمام إلى خادمك.</string>
-    <string name="local_network_media">هذا الرابط موجود على شبكتك المحلية. بدءًا من Android 17، يحتاج Synkplay إلى إذن «الأجهزة المجاورة» لفتحه.</string>
-    <string name="local_network_next">سيسألك Android بعد ذلك. يستخدم Synkplay هذا الإذن للشبكة المحلية فقط.</string>
+    <string name="local_network_join">هذا الخادم موجود على شبكتك المحلية. بدءًا من Android 17، يحتاج Infinite Play إلى إذن «الأجهزة المجاورة» للوصول إليه.</string>
+    <string name="local_network_host">بدءًا من Android 17، يحتاج Infinite Play إلى إذن «الأجهزة المجاورة» حتى يتمكن الأشخاص على نفس الشبكة من الانضمام إلى خادمك.</string>
+    <string name="local_network_media">هذا الرابط موجود على شبكتك المحلية. بدءًا من Android 17، يحتاج Infinite Play إلى إذن «الأجهزة المجاورة» لفتحه.</string>
+    <string name="local_network_next">سيسألك Android بعد ذلك. يستخدم Infinite Play هذا الإذن للشبكة المحلية فقط.</string>
     <string name="local_network_continue">متابعة</string>
-    <string name="local_network_refused">يحظر Android الشبكة المحلية على Synkplay. للسماح بها، افتح إعدادات النظام الخاصة بـ Synkplay، ثم الأذونات، واسمح بـ «الأجهزة المجاورة».</string>
+    <string name="local_network_refused">يحظر Android الشبكة المحلية على Infinite Play. للسماح بها، افتح إعدادات النظام الخاصة بـ Infinite Play، ثم الأذونات، واسمح بـ «الأجهزة المجاورة».</string>
     <string name="local_network_open_settings">فتح الإعدادات</string>
 
     <!-- Home Screen -->
@@ -97,7 +97,7 @@
     <string name="room_connection_failed_name">فشل الاتصال بالخادم. لم يُعثر على اسم الخادم.</string>
     <string name="room_connection_failed_refused">فشل الاتصال بالخادم. رفض الخادم الاتصال.</string>
     <string name="room_connection_failed_timeout">فشل الاتصال بالخادم. لم يستجب الخادم في الوقت المحدد.</string>
-    <string name="room_connection_failed_local_network">فشل الاتصال بالخادم. يحظر Android الشبكة المحلية على Synkplay. اسمح بـ «الأجهزة المجاورة» لـ Synkplay في إعدادات النظام.</string>
+    <string name="room_connection_failed_local_network">فشل الاتصال بالخادم. يحظر Android الشبكة المحلية على Infinite Play. اسمح بـ «الأجهزة المجاورة» لـ Infinite Play في إعدادات النظام.</string>
     <string name="room_status_failure_name">الاسم غير موجود</string>
     <string name="room_status_failure_refused">مرفوض</string>
     <string name="room_status_failure_timeout">لا استجابة</string>
@@ -385,7 +385,7 @@
     <!-- Quantities and lists. The Lyricist generator reads elements in this order,
          so these must stay after every <string>. -->
     <string name="about_author">من تطوير yuroyami</string>
-    <string name="about_blurb">شاهد أي شيء متزامنًا مع أصدقائك أينما كانوا. يبقي Synkplay تشغيل الجميع متطابقًا إلى اللحظة، فإيقاف هنا هو إيقاف هناك.</string>
+    <string name="about_blurb">شاهد أي شيء متزامنًا مع أصدقائك أينما كانوا. يبقي Infinite Play تشغيل الجميع متطابقًا إلى اللحظة، فإيقاف هنا هو إيقاف هناك.</string>
     <string name="about_independent">عميل مستقل لبروتوكول Syncplay، مع الشكر للقائمين عليه لأنهم جعلوه مفتوحًا.</string>
     <string name="about_licences_button">تراخيص المصادر المفتوحة</string>
     <string name="about_licences_note">هذا التطبيق برمجية حرة تحت رخصة AGPL 3.0. والأجزاء المبني منها تحمل تراخيصها الخاصة. اضغط على عنصر لقراءة رخصته.</string>
@@ -440,7 +440,7 @@
     <string name="modal_dismiss">إغلاق</string>
     <string name="engine_desc_exoplayer">مشغّل Media3 من Google، جزء من Android. يفكّ ترميز الفيديو على عتاد الجهاز. يأتي مع FFmpeg صغير للصوت فقط ليشغّل كل أنواع ملفات الصوت.</string>
     <string name="engine_desc_mpv">libmpv (محرّك mpv على الحاسوب) مدفوع بمحرّك FFmpeg الكامل مع dav1d وlibass. يستخدم فكّ ترميز عتاد الجهاز حين يستطيع والبرمجي حين يضطر. الخيار للأنمي وملفات MKV وربما كل شيء آخر.</string>
-    <string name="engine_desc_kiteplayer">كتبه مطوّر Synkplay نفسه فوق FFmpeg الكامل، مع dav1d وlibass. صُمّم ليضاهي mpv في الميزات والأداء. ما زال تجريبيًا: إن بدا شيء غريبًا فبدّل المحرّك.</string>
+    <string name="engine_desc_kiteplayer">كتبه مطوّر Infinite Play نفسه فوق FFmpeg الكامل، مع dav1d وlibass. صُمّم ليضاهي mpv في الميزات والأداء. ما زال تجريبيًا: إن بدا شيء غريبًا فبدّل المحرّك.</string>
     <string name="engine_desc_avplayer">مشغّل Apple نفسه، يفكّ الترميز على شرائح الجهاز. موفّر جدًا للبطارية، لكنه لا يشغّل إلا ما يشغّله iOS بنفسه: MP4 وMOV وHLS.</string>
     <string name="engine_desc_vlckit">libVLC 4 من VideoLAN: مفكّكات ترميز FFmpeg وعتاد VideoToolbox وdav1d وlibass. يشغّل كل شيء تقريبًا. الافتراضي على iOS.</string>
     <string name="engine_can_chapters">الفصول</string>
@@ -558,7 +558,7 @@
     <string name="room_seekbar_name">الموضع</string>
     <string name="room_send">إرسال</string>
     <string name="room_share_invite">شارك الغرفة</string>
-    <string name="room_share_invite_message">انضم إليّ في %1$s على Synkplay:</string>
+    <string name="room_share_invite_message">انضم إليّ في %1$s على Infinite Play:</string>
     <string name="room_shared_playlist_add">إضافة</string>
     <string name="room_shared_playlist_clear_question">أتريد مسح قائمة التشغيل المشتركة بالكامل للجميع في الغرفة؟</string>
     <string name="room_shared_playlist_empty">قائمة التشغيل فارغة.</string>
@@ -637,7 +637,7 @@
     <string name="server_host_config">الإعدادات</string>
     <string name="server_host_copy">نسخ</string>
     <string name="server_host_ios_paused">تتوقف الاستضافة مؤقتًا عندما يكون التطبيق في الخلفية.</string>
-    <string name="server_host_local_network_blocked">يحظر Android الشبكة المحلية على Synkplay، لذا لا يستطيع الأشخاص على نفس الشبكة الانضمام. اسمح بـ «الأجهزة المجاورة» لـ Synkplay في إعدادات النظام.</string>
+    <string name="server_host_local_network_blocked">يحظر Android الشبكة المحلية على Infinite Play، لذا لا يستطيع الأشخاص على نفس الشبكة الانضمام. اسمح بـ «الأجهزة المجاورة» لـ Infinite Play في إعدادات النظام.</string>
     <string name="server_host_log_errors_only">الأخطاء فقط</string>
     <string name="server_host_on_network">على هذه الشبكة</string>
     <string name="server_host_no_address">لم يُعثر على عنوان شبكة. اتصل بشبكة Wi-Fi أو بشبكة أخرى، ثم ابدأ الخادم من جديد.</string>
@@ -828,7 +828,7 @@
     <string name="voice_talk_button">اضغط باستمرار للتحدث</string>
     <string name="voice_talking">%1$s يتحدث</string>
     <string name="voice_settings">إعدادات الدردشة الصوتية</string>
-    <string name="voice_microphone_refused">لا يستطيع Synkplay استخدام الميكروفون. اسمح بالميكروفون لـ Synkplay في إعدادات النظام، ثم اختر «تحدّث» مرة أخرى.</string>
+    <string name="voice_microphone_refused">لا يستطيع Infinite Play استخدام الميكروفون. اسمح بالميكروفون لـ Infinite Play في إعدادات النظام، ثم اختر «تحدّث» مرة أخرى.</string>
     <string name="voice_microphone_failed">لم يبدأ الميكروفون، لذلك عاد الصوت إلى «استماع».</string>
     <string name="voice_speaker_failed">لم يبدأ إخراج الصوت للدردشة الصوتية. يحاول الصوت مرة أخرى عندما تغيّر وضعه.</string>
     <string name="voice_unavailable_chat_off">أوقف هذا الخادم الدردشة. تحتاج الدردشة الصوتية إلى الدردشة النصية لتتصل.</string>

@@ -25,17 +25,17 @@
     <string name="room_tv_videos_title">Vídeos neste dispositivo</string>
     <string name="room_tv_videos_loading">Lendo a biblioteca de vídeos…</string>
     <string name="room_tv_videos_empty">Nenhum vídeo neste dispositivo.</string>
-    <string name="room_tv_videos_permission">O Synkplay precisa de permissão para listar os vídeos neste dispositivo.</string>
+    <string name="room_tv_videos_permission">O Infinite Play precisa de permissão para listar os vídeos neste dispositivo.</string>
     <string name="room_tv_videos_empty_hint">Copie um vídeo para este dispositivo e abra esta lista de novo.</string>
     <string name="room_tv_videos_allow">Permitir acesso</string>
     <!-- Local network: Android 17 asks for a permission that it names "Nearby devices". -->
     <string name="local_network_title">Acesso à rede local</string>
-    <string name="local_network_join">Este servidor está na sua rede local. A partir do Android 17, o Synkplay precisa da permissão \u201CDispositivos próximos\u201D para acessá-lo.</string>
-    <string name="local_network_host">A partir do Android 17, o Synkplay precisa da permissão \u201CDispositivos próximos\u201D para que pessoas na mesma rede possam entrar no seu servidor.</string>
-    <string name="local_network_media">Este link está na sua rede local. A partir do Android 17, o Synkplay precisa da permissão \u201CDispositivos próximos\u201D para abri-lo.</string>
-    <string name="local_network_next">O Android vai pedir em seguida. O Synkplay usa a permissão só para a rede local.</string>
+    <string name="local_network_join">Este servidor está na sua rede local. A partir do Android 17, o Infinite Play precisa da permissão \u201CDispositivos próximos\u201D para acessá-lo.</string>
+    <string name="local_network_host">A partir do Android 17, o Infinite Play precisa da permissão \u201CDispositivos próximos\u201D para que pessoas na mesma rede possam entrar no seu servidor.</string>
+    <string name="local_network_media">Este link está na sua rede local. A partir do Android 17, o Infinite Play precisa da permissão \u201CDispositivos próximos\u201D para abri-lo.</string>
+    <string name="local_network_next">O Android vai pedir em seguida. O Infinite Play usa a permissão só para a rede local.</string>
     <string name="local_network_continue">Continuar</string>
-    <string name="local_network_refused">O Android bloqueia a rede local para o Synkplay. Para permitir, abra as configurações do sistema do Synkplay, depois Permissões, e permita \u201CDispositivos próximos\u201D.</string>
+    <string name="local_network_refused">O Android bloqueia a rede local para o Infinite Play. Para permitir, abra as configurações do sistema do Infinite Play, depois Permissões, e permita \u201CDispositivos próximos\u201D.</string>
     <string name="local_network_open_settings">Abrir configurações</string>
 
     <!-- Home Screen -->
@@ -128,7 +128,7 @@
     <string name="setting_keep_sound_away_title">Manter o som em segundo plano</string>
     <string name="setting_keep_sound_away_summary">Quando você bloquear o celular ou sair do app, a sala continua tocando o som aqui. Este celular então acompanha a sala e nunca pausa nem mexe nela. O vídeo para enquanto você estiver fora.</string>
     <!-- %1$s is a room name. The invite link follows on the next line. -->
-    <string name="room_share_invite_message">Entre comigo na sala %1$s no Synkplay:</string>
+    <string name="room_share_invite_message">Entre comigo na sala %1$s no Infinite Play:</string>
     <!-- %1$s lists the words for name, size and duration, joined with commas. -->
     <string name="room_file_mismatch_warning_core">Seu arquivo é diferente no(s) seguinte(s) ponto(s): %1$s</string>
     <!-- %1$s is a user name. -->
@@ -164,7 +164,7 @@
     <string name="room_connection_failed_name">A conexão com o servidor falhou. O nome do servidor não foi encontrado.</string>
     <string name="room_connection_failed_refused">A conexão com o servidor falhou. O servidor recusou a conexão.</string>
     <string name="room_connection_failed_timeout">A conexão com o servidor falhou. O servidor não respondeu a tempo.</string>
-    <string name="room_connection_failed_local_network">A conexão com o servidor falhou. O Android bloqueia a rede local para o Synkplay. Permita \u201CDispositivos próximos\u201D para o Synkplay nas configurações do sistema.</string>
+    <string name="room_connection_failed_local_network">A conexão com o servidor falhou. O Android bloqueia a rede local para o Infinite Play. Permita \u201CDispositivos próximos\u201D para o Infinite Play nas configurações do sistema.</string>
     <string name="room_status_failure_name">Nome não encontrado</string>
     <string name="room_status_failure_refused">Recusada</string>
     <string name="room_status_failure_timeout">Sem resposta</string>
@@ -340,7 +340,7 @@
     <string name="setting_erase_shortcuts_dialog">Você realmente quer apagar todos os atalhos existentes?</string>
     <string name="setting_display_language_title">Idioma de exibição</string>
     <string name="setting_display_language_system">Idioma do sistema</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="setting_display_language_summry">Escolha o idioma em que %1$s será exibido.</string>
     <string name="setting_language_no_preference">Sem preferência</string>
     <string name="setting_audio_default_language_title">Idioma de áudio preferido</string>
@@ -624,7 +624,7 @@
     <!-- %1$s is a version number, such as 0.25.0. -->
     <string name="about_version_value">Versão %1$s</string>
     <string name="about_author">Feito por yuroyami</string>
-    <string name="about_blurb">Assista a qualquer coisa em sincronia com amigos, onde quer que estejam. O Synkplay mantém a reprodução de todo mundo alinhada no momento certo, então uma pausa aqui é uma pausa lá.</string>
+    <string name="about_blurb">Assista a qualquer coisa em sincronia com amigos, onde quer que estejam. O Infinite Play mantém a reprodução de todo mundo alinhada no momento certo, então uma pausa aqui é uma pausa lá.</string>
     <string name="about_independent">Um cliente independente do protocolo Syncplay, com agradecimentos a quem mantém o projeto e o tornou aberto.</string>
     <string name="about_website">syncplay.pl</string>
 
@@ -743,7 +743,7 @@
     <string name="room_link_play_anyway">Tocar mesmo assim</string>
     <string name="room_link_paste">Colar</string>
     <string name="media_folders">Pastas de mídia</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="media_folders_brief">O %1$s procura nestas pastas um arquivo citado pela playlist compartilhada. Pastas pequenas são mais rápidas.</string>
     <string name="media_folders_empty">Nenhuma pasta ainda.</string>
     <string name="media_folder_counting">Contando arquivos…</string>
@@ -775,7 +775,7 @@
     <string name="server_host_port_taken">A porta %1$d está em uso</string>
     <string name="server_host_log_errors_only">Só erros</string>
     <string name="server_host_ios_paused">A hospedagem pausa enquanto o app está em segundo plano.</string>
-    <string name="server_host_local_network_blocked">O Android bloqueia a rede local para o Synkplay, então quem está na mesma rede não consegue entrar. Permita \u201CDispositivos próximos\u201D para o Synkplay nas configurações do sistema.</string>
+    <string name="server_host_local_network_blocked">O Android bloqueia a rede local para o Infinite Play, então quem está na mesma rede não consegue entrar. Permita \u201CDispositivos próximos\u201D para o Infinite Play nas configurações do sistema.</string>
     <string name="server_host_config">Configuração</string>
     <string name="server_host_password_detail">Guardada do jeito que foi digitada, como a senha para entrar.</string>
     <!-- Home (design overhaul) -->
@@ -855,7 +855,7 @@
     <string name="connect_custom_tip">O endereço e a porta que o anfitrião te passou. Os servidores oficiais são syncplay.pl nas portas 8995 a 8999; um amigo hospedando por este app compartilha um endereço como 192.168.1.20:8999. Adicione a senha só se o anfitrião tiver definido uma.</string>
     <string name="engine_desc_exoplayer">Player Media3 do Google, parte do Android. O vídeo é decodificado pelo hardware do próprio aparelho. Vem com um pequeno reforço só de áudio do FFmpeg para tocar todos os tipos de arquivo de áudio.</string>
     <string name="engine_desc_mpv">libmpv (o motor dentro do mpv de desktop) movido pelo motor completo do FFmpeg, com dav1d e libass. Usa o decodificador de hardware do aparelho quando consegue e o de software quando precisa. A escolha para anime e rips em MKV, e provavelmente para todo o resto.</string>
-    <string name="engine_desc_kiteplayer">Escrito pelo próprio desenvolvedor do Synkplay sobre o FFmpeg completo, com dav1d e libass. Feito para igualar o mpv em recursos e desempenho. Ainda experimental: se algo parecer estranho, troque de motor.</string>
+    <string name="engine_desc_kiteplayer">Escrito pelo próprio desenvolvedor do Infinite Play sobre o FFmpeg completo, com dav1d e libass. Feito para igualar o mpv em recursos e desempenho. Ainda experimental: se algo parecer estranho, troque de motor.</string>
     <string name="engine_desc_avplayer">O player da própria Apple, decodificando nos chips do aparelho. Bem leve para a bateria, mas só toca o que o próprio iOS toca: MP4, MOV e HLS.</string>
     <string name="engine_desc_vlckit">libVLC 4 da VideoLAN: decodificadores FFmpeg, hardware VideoToolbox, dav1d e libass. Toca quase tudo. O padrão no iOS.</string>
     <string name="engine_can_chapters">Capítulos</string>
@@ -904,7 +904,7 @@
     <string name="server_log_listener_failed">Parou de aceitar conexões: %1$s</string>
     <!-- %1$s is the reason, in English. -->
     <string name="server_log_stop_failed">Não deu para parar: %1$s</string>
-    <!-- %1$s is the app name, Synkplay. -->
+    <!-- %1$s is the app name, Infinite Play. -->
     <string name="server_notification_title">Servidor %1$s</string>
     <string name="server_notification_channel_description">Aparece enquanto você hospeda um servidor</string>
     <string name="room_volume_label">Volume</string>
@@ -1003,7 +1003,7 @@
     <!-- %1$s is the name of a member who talks now. It shows on the talk button. -->
     <string name="voice_talking">%1$s está falando</string>
     <string name="voice_settings">Configurações de voz</string>
-    <string name="voice_microphone_refused">O Synkplay não consegue usar o microfone. Permita o microfone para o Synkplay nas configurações do sistema e escolha Falar de novo.</string>
+    <string name="voice_microphone_refused">O Infinite Play não consegue usar o microfone. Permita o microfone para o Infinite Play nas configurações do sistema e escolha Falar de novo.</string>
     <string name="voice_microphone_failed">O microfone não iniciou, então a voz voltou para Ouvir.</string>
     <string name="voice_speaker_failed">A saída de som da voz não iniciou. A voz tenta de novo quando você mudar o modo dela.</string>
     <string name="voice_unavailable_chat_off">Este servidor está com o chat desligado. A voz precisa do chat para conectar.</string>
@@ -1042,14 +1042,14 @@
     <string name="voice_setting_servers_note">Estes servidores informam ao app o endereço público dele. Escreva cada um como host:porta, com um espaço entre os servidores.</string>
     <string name="voice_desktop_key">Segure a tecla ` para falar.</string>
     <string-array name="tips">
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>Para a playlist compartilhada funcionar, o %1$s precisa saber onde seus arquivos de mídia ficam. Adicione suas pastas de mídia em 'Configurações > Geral > Diretórios de mídia para playlist compartilhada'.</item>
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>Quer usar o player de vídeo sozinho? Escolha um player, toque no logo do %1$s acima e depois escolha 'Modo offline'.</item>
         <item>Você sempre pode restaurar as configurações para o padrão indo em 'Configurações -> Avançado -> Restaurar padrão'</item>
         <item>Entra sempre na mesma sala? Salve como atalho no seu aparelho para acessar com um toque, clicando no botãozinho ao lado de 'Entrar na sala'.</item>
         <item>Cada player tem seus pontos fortes. Se um não funcionar bem com o formato do seu vídeo, tente outro.</item>
-        <!-- %1$s is the app name, Synkplay. -->
+        <!-- %1$s is the app name, Infinite Play. -->
         <item>Cole um link de vídeo em Adicionar mídia e o %1$s reproduz para a sala toda.</item>
         <item>Se quiser minimizar a sala por um tempo sem sair, você pode entrar no modo "Picture-in-Picture", em que a tela vira uma telinha flutuante sobre outros apps.</item>
     </string-array>

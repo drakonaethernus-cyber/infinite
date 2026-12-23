@@ -19,16 +19,16 @@
     <string name="room_tv_videos_title">此设备上的视频</string>
     <string name="room_tv_videos_loading">正在读取视频库…</string>
     <string name="room_tv_videos_empty">此设备上没有视频。</string>
-    <string name="room_tv_videos_permission">Synkplay 需要权限才能列出此设备上的视频。</string>
+    <string name="room_tv_videos_permission">Infinite Play 需要权限才能列出此设备上的视频。</string>
     <string name="room_tv_videos_empty_hint">把视频复制到此设备，然后重新打开此列表。</string>
     <string name="room_tv_videos_allow">允许访问</string>
     <string name="local_network_title">本地网络访问</string>
-    <string name="local_network_join">此服务器位于你的本地网络。从 Android 17 起，Synkplay 需要“附近的设备”权限才能连接它。</string>
-    <string name="local_network_host">从 Android 17 起，Synkplay 需要“附近的设备”权限，同一网络中的人才能加入你的服务器。</string>
-    <string name="local_network_media">此链接位于你的本地网络。从 Android 17 起，Synkplay 需要“附近的设备”权限才能打开它。</string>
-    <string name="local_network_next">接下来 Android 会询问你。Synkplay 仅将此权限用于本地网络。</string>
+    <string name="local_network_join">此服务器位于你的本地网络。从 Android 17 起，Infinite Play 需要“附近的设备”权限才能连接它。</string>
+    <string name="local_network_host">从 Android 17 起，Infinite Play 需要“附近的设备”权限，同一网络中的人才能加入你的服务器。</string>
+    <string name="local_network_media">此链接位于你的本地网络。从 Android 17 起，Infinite Play 需要“附近的设备”权限才能打开它。</string>
+    <string name="local_network_next">接下来 Android 会询问你。Infinite Play 仅将此权限用于本地网络。</string>
     <string name="local_network_continue">继续</string>
-    <string name="local_network_refused">Android 阻止了 Synkplay 访问本地网络。要允许访问，请打开 Synkplay 的系统设置，进入“权限”，然后允许“附近的设备”。</string>
+    <string name="local_network_refused">Android 阻止了 Infinite Play 访问本地网络。要允许访问，请打开 Infinite Play 的系统设置，进入“权限”，然后允许“附近的设备”。</string>
     <string name="local_network_open_settings">打开设置</string>
 
     <!-- Home Screen -->
@@ -88,7 +88,7 @@
     <string name="room_connection_failed_name">连接服务器失败。找不到服务器名称。</string>
     <string name="room_connection_failed_refused">连接服务器失败。服务器拒绝了连接。</string>
     <string name="room_connection_failed_timeout">连接服务器失败。服务器未及时响应。</string>
-    <string name="room_connection_failed_local_network">连接服务器失败。Android 阻止了 Synkplay 访问本地网络。请在系统设置中为 Synkplay 允许“附近的设备”。</string>
+    <string name="room_connection_failed_local_network">连接服务器失败。Android 阻止了 Infinite Play 访问本地网络。请在系统设置中为 Infinite Play 允许“附近的设备”。</string>
     <string name="room_status_failure_name">找不到名称</string>
     <string name="room_status_failure_refused">被拒绝</string>
     <string name="room_status_failure_timeout">无响应</string>
@@ -375,7 +375,7 @@
     <!-- Quantities and lists. The Lyricist generator reads elements in this order,
          so these must stay after every <string>. -->
     <string name="about_author">由 yuroyami 开发</string>
-    <string name="about_blurb">和朋友一起同步观看任何内容，无论他们身在何处。Synkplay 让所有人的播放精确对齐：你这边暂停，那边也暂停。</string>
+    <string name="about_blurb">和朋友一起同步观看任何内容，无论他们身在何处。Infinite Play 让所有人的播放精确对齐：你这边暂停，那边也暂停。</string>
     <string name="about_independent">Syncplay 协议的独立客户端，感谢让它保持开放的维护者们。</string>
     <string name="about_licences_button">开源许可</string>
     <string name="about_licences_note">本应用是 AGPL 3.0 下的自由软件。构成它的各个部分各有自己的许可。点按某一项即可阅读其许可。</string>
@@ -430,7 +430,7 @@
     <string name="modal_dismiss">关闭</string>
     <string name="engine_desc_exoplayer">Google 的 Media3 播放器，Android 自带。视频由设备硬件解码。附带一个小巧的纯音频 FFmpeg，能播放各种音频文件。</string>
     <string name="engine_desc_mpv">libmpv（桌面版 mpv 的引擎），由完整的 FFmpeg 驱动，带 dav1d 和 libass。能用设备硬件解码时就用，否则软件解码。看动画、MKV 的首选，其他大概也都能放。</string>
-    <string name="engine_desc_kiteplayer">由 Synkplay 的开发者基于完整的 FFmpeg 编写，带 dav1d 和 libass。目标是在功能和性能上追平 mpv。仍在实验阶段：如果画面不对，换个引擎。</string>
+    <string name="engine_desc_kiteplayer">由 Infinite Play 的开发者基于完整的 FFmpeg 编写，带 dav1d 和 libass。目标是在功能和性能上追平 mpv。仍在实验阶段：如果画面不对，换个引擎。</string>
     <string name="engine_desc_avplayer">Apple 自带的播放器，在设备芯片上解码。非常省电，但只能播放 iOS 本身支持的格式：MP4、MOV 和 HLS。</string>
     <string name="engine_desc_vlckit">VideoLAN 的 libVLC 4：FFmpeg 解码器、VideoToolbox 硬件、dav1d 和 libass。几乎什么都能放。iOS 上的默认引擎。</string>
     <string name="engine_can_chapters">章节</string>
@@ -548,7 +548,7 @@
     <string name="room_seekbar_name">进度</string>
     <string name="room_send">发送</string>
     <string name="room_share_invite">分享房间</string>
-    <string name="room_share_invite_message">来 Synkplay 的 %1$s 和我一起看：</string>
+    <string name="room_share_invite_message">来 Infinite Play 的 %1$s 和我一起看：</string>
     <string name="room_shared_playlist_add">添加</string>
     <string name="room_shared_playlist_clear_question">为房间里所有人清空整个共享播放列表？</string>
     <string name="room_shared_playlist_empty">播放列表是空的。</string>
@@ -627,7 +627,7 @@
     <string name="server_host_config">配置</string>
     <string name="server_host_copy">复制</string>
     <string name="server_host_ios_paused">应用退到后台时，服务器会暂停。</string>
-    <string name="server_host_local_network_blocked">Android 阻止了 Synkplay 访问本地网络，因此同一网络中的人无法加入。请在系统设置中为 Synkplay 允许“附近的设备”。</string>
+    <string name="server_host_local_network_blocked">Android 阻止了 Infinite Play 访问本地网络，因此同一网络中的人无法加入。请在系统设置中为 Infinite Play 允许“附近的设备”。</string>
     <string name="server_host_log_errors_only">仅错误</string>
     <string name="server_host_on_network">本网络内</string>
     <string name="server_host_no_address">未找到网络地址。请连接 Wi-Fi 或其他网络，然后重新启动服务器。</string>
@@ -818,7 +818,7 @@
     <string name="voice_talk_button">按住说话</string>
     <string name="voice_talking">%1$s 正在说话</string>
     <string name="voice_settings">语音设置</string>
-    <string name="voice_microphone_refused">Synkplay 无法使用麦克风。请在系统设置中为 Synkplay 允许麦克风，然后再次选择“说话”。</string>
+    <string name="voice_microphone_refused">Infinite Play 无法使用麦克风。请在系统设置中为 Infinite Play 允许麦克风，然后再次选择“说话”。</string>
     <string name="voice_microphone_failed">麦克风未能启动，语音已切回“收听”。</string>
     <string name="voice_speaker_failed">语音的声音输出未能启动。更改语音模式时会再次尝试。</string>
     <string name="voice_unavailable_chat_off">此服务器已关闭聊天。语音聊天需要文字聊天才能连接。</string>

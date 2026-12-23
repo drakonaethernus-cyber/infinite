@@ -32,7 +32,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:appCategory="video"
         android:icon="@mipmap/ic_launcher"
-        android:label="Synkplay"
+        android:label="Infinite Play"
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"

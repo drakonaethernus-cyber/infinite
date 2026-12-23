@@ -25,16 +25,16 @@
     <string name="room_tv_videos_title">Filmy na tym urządzeniu</string>
     <string name="room_tv_videos_loading">Odczytywanie biblioteki wideo…</string>
     <string name="room_tv_videos_empty">Brak filmów na tym urządzeniu.</string>
-    <string name="room_tv_videos_permission">Synkplay potrzebuje uprawnienia, aby wyświetlić filmy na tym urządzeniu.</string>
+    <string name="room_tv_videos_permission">Infinite Play potrzebuje uprawnienia, aby wyświetlić filmy na tym urządzeniu.</string>
     <string name="room_tv_videos_empty_hint">Skopiuj film na to urządzenie, a następnie otwórz tę listę ponownie.</string>
     <string name="room_tv_videos_allow">Zezwól na dostęp</string>
     <string name="local_network_title">Dostęp do sieci lokalnej</string>
-    <string name="local_network_join">Ten serwer jest w Twojej sieci lokalnej. Od Androida 17 Synkplay potrzebuje uprawnienia „Urządzenia w pobliżu”, aby się z nim połączyć.</string>
-    <string name="local_network_host">Od Androida 17 Synkplay potrzebuje uprawnienia „Urządzenia w pobliżu”, aby osoby w tej samej sieci mogły dołączyć do Twojego serwera.</string>
-    <string name="local_network_media">Ten link jest w Twojej sieci lokalnej. Od Androida 17 Synkplay potrzebuje uprawnienia „Urządzenia w pobliżu”, aby go otworzyć.</string>
-    <string name="local_network_next">Za chwilę zapyta Cię Android. Synkplay używa tego uprawnienia tylko do sieci lokalnej.</string>
+    <string name="local_network_join">Ten serwer jest w Twojej sieci lokalnej. Od Androida 17 Infinite Play potrzebuje uprawnienia „Urządzenia w pobliżu”, aby się z nim połączyć.</string>
+    <string name="local_network_host">Od Androida 17 Infinite Play potrzebuje uprawnienia „Urządzenia w pobliżu”, aby osoby w tej samej sieci mogły dołączyć do Twojego serwera.</string>
+    <string name="local_network_media">Ten link jest w Twojej sieci lokalnej. Od Androida 17 Infinite Play potrzebuje uprawnienia „Urządzenia w pobliżu”, aby go otworzyć.</string>
+    <string name="local_network_next">Za chwilę zapyta Cię Android. Infinite Play używa tego uprawnienia tylko do sieci lokalnej.</string>
     <string name="local_network_continue">Dalej</string>
-    <string name="local_network_refused">Android blokuje sieć lokalną dla Synkplay. Aby ją zezwolić, otwórz ustawienia systemowe Synkplay, potem Uprawnienia, i zezwól na „Urządzenia w pobliżu”.</string>
+    <string name="local_network_refused">Android blokuje sieć lokalną dla Infinite Play. Aby ją zezwolić, otwórz ustawienia systemowe Infinite Play, potem Uprawnienia, i zezwól na „Urządzenia w pobliżu”.</string>
     <string name="local_network_open_settings">Otwórz ustawienia</string>
 
     <!-- Home Screen -->
@@ -97,7 +97,7 @@
     <string name="room_connection_failed_name">Połączenie z serwerem nie powiodło się. Nie znaleziono nazwy serwera.</string>
     <string name="room_connection_failed_refused">Połączenie z serwerem nie powiodło się. Serwer odrzucił połączenie.</string>
     <string name="room_connection_failed_timeout">Połączenie z serwerem nie powiodło się. Serwer nie odpowiedział na czas.</string>
-    <string name="room_connection_failed_local_network">Połączenie z serwerem nie powiodło się. Android blokuje sieć lokalną dla Synkplay. Zezwól na „Urządzenia w pobliżu” dla Synkplay w ustawieniach systemowych.</string>
+    <string name="room_connection_failed_local_network">Połączenie z serwerem nie powiodło się. Android blokuje sieć lokalną dla Infinite Play. Zezwól na „Urządzenia w pobliżu” dla Infinite Play w ustawieniach systemowych.</string>
     <string name="room_status_failure_name">Nie znaleziono nazwy</string>
     <string name="room_status_failure_refused">Odrzucono</string>
     <string name="room_status_failure_timeout">Brak odpowiedzi</string>
@@ -396,7 +396,7 @@
     <!-- Quantities and lists. The Lyricist generator reads elements in this order,
          so these must stay after every <string>. -->
     <string name="about_author">Stworzone przez yuroyami</string>
-    <string name="about_blurb">Oglądaj cokolwiek zsynchronizowany ze znajomymi, gdziekolwiek są. Synkplay trzyma odtwarzanie u wszystkich co do sekundy: pauza tutaj to pauza tam.</string>
+    <string name="about_blurb">Oglądaj cokolwiek zsynchronizowany ze znajomymi, gdziekolwiek są. Infinite Play trzyma odtwarzanie u wszystkich co do sekundy: pauza tutaj to pauza tam.</string>
     <string name="about_independent">Niezależny klient protokołu Syncplay, z podziękowaniami dla opiekunów, którzy go otworzyli.</string>
     <string name="about_licences_button">Licencje open source</string>
     <string name="about_licences_note">Ta aplikacja to wolne oprogramowanie na licencji AGPL 3.0. Elementy, z których powstała, mają własne licencje. Dotknij pozycji, aby przeczytać jej licencję.</string>
@@ -451,7 +451,7 @@
     <string name="modal_dismiss">Zamknij</string>
     <string name="engine_desc_exoplayer">Odtwarzacz Media3 od Google, część Androida. Wideo dekoduje sprzęt urządzenia. Ma mały FFmpeg tylko do audio, by odtwarzać wszystkie rodzaje plików dźwiękowych.</string>
     <string name="engine_desc_mpv">libmpv (silnik desktopowego mpv) napędzany pełnym FFmpeg z dav1d i libass. Używa sprzętowego dekodera urządzenia, gdy może, a programowego, gdy musi. Wybór do anime, ripów MKV i pewnie wszystkiego innego.</string>
-    <string name="engine_desc_kiteplayer">Napisany przez autora Synkplay na pełnym FFmpeg, z dav1d i libass. Ma dorównać mpv funkcjami i wydajnością. Wciąż eksperymentalny: jeśli coś wygląda źle, zmień silnik.</string>
+    <string name="engine_desc_kiteplayer">Napisany przez autora Infinite Play na pełnym FFmpeg, z dav1d i libass. Ma dorównać mpv funkcjami i wydajnością. Wciąż eksperymentalny: jeśli coś wygląda źle, zmień silnik.</string>
     <string name="engine_desc_avplayer">Własny odtwarzacz Apple, dekoduje na układach urządzenia. Bardzo oszczędny dla baterii, ale odtwarza tylko to, co sam iOS: MP4, MOV i HLS.</string>
     <string name="engine_desc_vlckit">libVLC 4 od VideoLAN: dekodery FFmpeg, sprzęt VideoToolbox, dav1d i libass. Odtwarza prawie wszystko. Domyślny na iOS.</string>
     <string name="engine_can_chapters">Rozdziały</string>
@@ -569,7 +569,7 @@
     <string name="room_seekbar_name">Pozycja</string>
     <string name="room_send">Wyślij</string>
     <string name="room_share_invite">Udostępnij pokój</string>
-    <string name="room_share_invite_message">Dołącz do mnie w %1$s na Synkplay:</string>
+    <string name="room_share_invite_message">Dołącz do mnie w %1$s na Infinite Play:</string>
     <string name="room_shared_playlist_add">Dodaj</string>
     <string name="room_shared_playlist_clear_question">Wyczyścić całą wspólną listę dla wszystkich w pokoju?</string>
     <string name="room_shared_playlist_empty">Lista jest pusta.</string>
@@ -648,7 +648,7 @@
     <string name="server_host_config">Konfiguracja</string>
     <string name="server_host_copy">Kopiuj</string>
     <string name="server_host_ios_paused">Hostowanie zatrzymuje się, gdy aplikacja jest w tle.</string>
-    <string name="server_host_local_network_blocked">Android blokuje sieć lokalną dla Synkplay, więc osoby w tej samej sieci nie mogą dołączyć. Zezwól na „Urządzenia w pobliżu” dla Synkplay w ustawieniach systemowych.</string>
+    <string name="server_host_local_network_blocked">Android blokuje sieć lokalną dla Infinite Play, więc osoby w tej samej sieci nie mogą dołączyć. Zezwól na „Urządzenia w pobliżu” dla Infinite Play w ustawieniach systemowych.</string>
     <string name="server_host_log_errors_only">Tylko błędy</string>
     <string name="server_host_on_network">W tej sieci</string>
     <string name="server_host_no_address">Nie znaleziono adresu sieciowego. Połącz się z Wi-Fi lub inną siecią, a potem uruchom serwer ponownie.</string>
@@ -839,7 +839,7 @@
     <string name="voice_talk_button">Przytrzymaj, aby mówić</string>
     <string name="voice_talking">%1$s mówi</string>
     <string name="voice_settings">Ustawienia głosu</string>
-    <string name="voice_microphone_refused">Synkplay nie może użyć mikrofonu. Zezwól na mikrofon dla Synkplay w ustawieniach systemowych, a potem ponownie wybierz Mów.</string>
+    <string name="voice_microphone_refused">Infinite Play nie może użyć mikrofonu. Zezwól na mikrofon dla Infinite Play w ustawieniach systemowych, a potem ponownie wybierz Mów.</string>
     <string name="voice_microphone_failed">Mikrofon się nie uruchomił, więc głos wrócił do trybu Słuchaj.</string>
     <string name="voice_speaker_failed">Wyjście dźwięku dla głosu się nie uruchomiło. Głos spróbuje ponownie, gdy zmienisz jego tryb.</string>
     <string name="voice_unavailable_chat_off">Ten serwer ma wyłączony czat. Czat głosowy potrzebuje czatu tekstowego, aby się połączyć.</string>
