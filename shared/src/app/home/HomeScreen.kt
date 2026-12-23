@@ -642,8 +642,8 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                         ) {
                             if (page == HomePage.None) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-                                    HomeCard(Icons.Filled.Person, strings.connectUsername, username, Modifier.weight(1f)) { page = HomePage.User }
-                                    HomeCard(Icons.Filled.MeetingRoom, strings.connectRoomname, room, Modifier.weight(1f)) { page = HomePage.Room }
+                                    HomeCard(Icons.Filled.Person, "Usuário", username, Modifier.weight(1f)) { page = HomePage.User }
+                                    HomeCard(Icons.Filled.MeetingRoom, "Sala", room, Modifier.weight(1f)) { page = HomePage.Room }
                                 }
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
                                     HomeCard(
@@ -657,7 +657,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                         },
                                         Modifier.weight(1f),
                                     ) { page = HomePage.Server }
-                                    HomeCard(Icons.Filled.PlayCircle, strings.connectChooseVideoEngine, selectedEngineName, Modifier.weight(1f)) { page = HomePage.Engine }
+                                    HomeCard(Icons.Filled.PlayCircle, "Motor", selectedEngineName, Modifier.weight(1f)) { page = HomePage.Engine }
                                 }
                                 Spacer(Modifier.weight(1f))
                                 joinBlock()
@@ -1071,7 +1071,7 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
         modifier
             .height(168.dp)
             .clip(Radius.panelShape)
-            .background(p.panel)
+            .background(p.ground)
             .border(Space.hair, p.ink.copy(alpha = 0.08f), Radius.panelShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.gutter),

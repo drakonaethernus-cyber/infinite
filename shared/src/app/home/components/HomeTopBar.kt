@@ -84,7 +84,7 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
                 Image(
                     painter = painterResource(Res.drawable.infinite_logo),
                     contentDescription = null,
-                    modifier = Modifier.size(40.dp).clip(Radius.panelShape),
+                    modifier = Modifier.size(48.dp).clip(Radius.panelShape),
                 )
                 Spacer(Modifier.width(Space.gap))
                 Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
