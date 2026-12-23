@@ -1093,13 +1093,14 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
                 }
             }
         } else {
+            Text(title, style = Type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Spacer(Modifier.weight(1f))
             if (zombie != null && LocalTheme.current.name == "Zumbi") {
                 androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(104.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
             } else {
                 Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(64.dp).align(Alignment.CenterHorizontally))
             }
-            Spacer(Modifier.height(Space.gap))
-            Text(title, style = Type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Spacer(Modifier.weight(1f))
             Text(value, style = Type.value, color = p.inkDim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
     }
