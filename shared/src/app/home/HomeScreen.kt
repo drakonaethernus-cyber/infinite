@@ -250,18 +250,6 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
     val television = LocalIsTelevision.current
     val didYaKnowPopup = remember { mutableStateOf(false) }
     DidYaKnowPopup(didYaKnowPopup)
-    LaunchedEffect(null) {
-        withContext(ioDispatcher) {
-            delay(1000)
-            // The tips show a few times only, and never after the user has entered a room in this
-            // session. The switch in the popup turns them off for good.
-            val shown = TIPS_SHOWN_COUNT.value()
-            if (!globalViewmodel.hasEnteredRoomOnce && !NEVER_SHOW_TIPS.value() && shown < TIPS_MAX_SHOWINGS) {
-                TIPS_SHOWN_COUNT.set(shown + 1)
-                didYaKnowPopup.value = true
-            }
-        }
-    }
 
     // A file or link dropped onto the home screen plays in a room of its own, as Watch alone does (desktop).
     val drop = remember(viewmodel) {
@@ -277,7 +265,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
     val joinFocus = remember { FocusRequester() }
     Box(Modifier.fillMaxSize().mediaDropTarget(drop).arrowEntersAt(joinFocus)) {
         Column(Modifier.fillMaxSize()) {
-            HomeTopBar(viewmodel)
+            HomeTopBar(viewmodel, onTips = { didYaKnowPopup.value = true })
 
             /* The top bar already pads for the status bar and the top of the cutout, so the form
              * pads only the sides and the bottom. Padding the top again leaves an empty band

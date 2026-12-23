@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.runtime.Composable
 import SyncplayMobile.shared.KiteBuildConfig
@@ -56,7 +57,7 @@ import app.utils.appName
  * the right, and a thin line under it.
  */
 @Composable
-fun HomeTopBar(viewmodel: HomeViewmodel) {
+fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
     val aboutOpen = remember { mutableStateOf(false) }
     val globalViewmodel = LocalGlobalViewmodel.current
     var themeOpen by remember { mutableStateOf(false) }
@@ -89,6 +90,7 @@ fun HomeTopBar(viewmodel: HomeViewmodel) {
                 Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
             }
             Spacer(Modifier.weight(1f))
+            GlyphButton(Icons.Outlined.Lightbulb, name = strings.tipsDidYaKnow) { onTips() }
             GlyphButton(Icons.Outlined.Palette, name = strings.themePopupSelectATheme) { themeOpen = true }
             GlyphButton(SettingsGlyph, name = strings.settingsTitle) { globalViewmodel.backstack.add(Screen.Settings()) }
         }
