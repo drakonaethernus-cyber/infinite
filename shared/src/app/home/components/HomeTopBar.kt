@@ -71,12 +71,12 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
         Box(Modifier.fillMaxWidth().windowInsetsPadding(LocalWindowControls.current).padding(horizontal = Space.gapTight)) {
             val logoSource = remember { MutableInteractionSource() }
             Column(
-                modifier = Modifier.align(Alignment.TopCenter).clip(Radius.controlShape)
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = 90.dp).clip(Radius.controlShape)
                     .clickable(interactionSource = logoSource, indication = null, role = Role.Button) { aboutOpen.value = true }
                     .controlStates(logoSource, Radius.controlShape).padding(horizontal = Space.gapTight),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.width(210.dp).height(140.dp).clip(Radius.panelShape))
+                Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.width(280.dp).height(185.dp).clip(Radius.panelShape))
                 Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
                 Box(Modifier.width(36.dp).height(3.dp).background(palette.accent))
             }
