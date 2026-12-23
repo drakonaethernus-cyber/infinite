@@ -29,6 +29,11 @@ jobs:
           key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', '**/module.yaml', '*.module-template.yaml', 'libs.versions.toml', 'build-plugins/**/plugin.yaml') }}
           restore-keys: kotlin-toolchain-${{ runner.os }}-
 
+      - name: Generate Infinite Play icons
+        run: |
+          pip install --quiet pillow
+          python3 scripts/make_icons.py
+
       - name: Build debug APK
         run: ./kotlin build -m androidApp -p android
 
