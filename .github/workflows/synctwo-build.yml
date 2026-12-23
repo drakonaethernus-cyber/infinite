@@ -42,6 +42,14 @@ jobs:
       - name: Build debug APK
         run: ./kotlin build -m androidApp -p android
 
+      - name: Strip heavy engines and re-sign
+        run: |
+          APK=build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk
+          python3 scripts/strip_heavy_engines.py "$APK" stripped.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -p 4 stripped.apk aligned.apk
+          "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out "$APK" aligned.apk
+          ls -lh "$APK"
       - name: Publish APK to synctwo-latest release
         env:
           GH_TOKEN: ${{ github.token }}
