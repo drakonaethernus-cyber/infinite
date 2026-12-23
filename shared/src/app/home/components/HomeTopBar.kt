@@ -75,7 +75,7 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
                     .controlStates(logoSource, Radius.controlShape).padding(horizontal = Space.gapTight),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.size(110.dp).clip(Radius.panelShape))
+                Image(painter = painterResource(Res.drawable.infinite_logo), contentDescription = null, modifier = Modifier.size(150.dp).clip(Radius.panelShape))
                 Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
             }
             Row(Modifier.align(Alignment.TopEnd)) {

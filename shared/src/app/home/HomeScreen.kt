@@ -662,7 +662,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                             ServerMode.Host -> strings.connectHostMine
                                             null -> strings.connectServerPickNote
                                         },
-                                        Modifier.weight(1f), zombie = Res.drawable.zombie_server, cardHeight = 104, wide = true,
+                                        Modifier.weight(1f), zombie = Res.drawable.zombie_server, cardHeight = 132, wide = true,
                                     ) { page = HomePage.Server }
                                 }
                                 Spacer(Modifier.weight(1f))
@@ -1071,7 +1071,7 @@ private fun JoinError.message(s: AppStrings): String = when (this) {
 private enum class HomePage { None, User, Room, Server, Engine }
 
 @Composable
-private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, zombie: DrawableResource? = null, cardHeight: Int = 168, wide: Boolean = false, onClick: () -> Unit) {
+private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, zombie: DrawableResource? = null, cardHeight: Int = 210, wide: Boolean = false, onClick: () -> Unit) {
     val p = palette
     Column(
         modifier
@@ -1091,7 +1091,7 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
                 if (zombie != null && LocalTheme.current.name == "Zumbi") {
                     androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(56.dp).clip(Radius.panelShape))
                 } else {
-                    Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(40.dp))
+                    Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(56.dp))
                 }
                 Spacer(Modifier.width(Space.gap))
                 Column {
@@ -1101,9 +1101,9 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
             }
         } else {
             if (zombie != null && LocalTheme.current.name == "Zumbi") {
-                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(64.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
+                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(88.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
             } else {
-                Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
+                Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(64.dp).align(Alignment.CenterHorizontally))
             }
             Spacer(Modifier.height(Space.gap))
             Text(title, style = Type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
