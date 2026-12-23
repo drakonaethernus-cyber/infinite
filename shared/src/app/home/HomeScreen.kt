@@ -363,6 +363,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             onImeAction = { roomFocus.requestFocus() },
                             showClear = !paired,
                         )
+                        Text("Coloque o mesmo nome de sala de quem vai assistir com você, salve e toque em Entrar na sala.", style = Type.value, color = palette.inkDim)
                 }
                 val roomBlock: @Composable (paired: Boolean) -> Unit = { paired ->
                         FormField(
@@ -391,6 +392,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             onImeAction = { focusManager.clearFocus(true) },
                             showClear = !paired,
                         )
+                        Text("Coloque o mesmo nome de sala de quem vai assistir com você, salve e toque em Entrar na sala.", style = Type.value, color = palette.inkDim)
                 }
                 val identityBlock: @Composable (paired: Boolean) -> Unit = { paired ->
                     PairOrStack(paired = paired, modifier = Modifier.fillMaxWidth()) {
