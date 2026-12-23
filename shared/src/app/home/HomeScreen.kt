@@ -657,7 +657,6 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                         },
                                         Modifier.weight(1f),
                                     ) { page = HomePage.Server }
-                                    HomeCard(Icons.Filled.PlayCircle, "Motor", selectedEngineName, Modifier.weight(1f)) { page = HomePage.Engine }
                                 }
                                 Spacer(Modifier.weight(1f))
                                 joinBlock()

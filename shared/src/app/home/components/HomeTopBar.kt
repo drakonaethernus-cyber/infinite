@@ -67,11 +67,12 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
 
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)))) {
         Row(
-            modifier = Modifier.fillMaxWidth().windowInsetsPadding(LocalWindowControls.current).height(Space.bar).padding(start = Space.gutter, end = Space.gapTight),
+            modifier = Modifier.fillMaxWidth().windowInsetsPadding(LocalWindowControls.current).padding(start = Space.gutter, end = Space.gapTight),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // The logo is a button: it opens About, which holds the way into solo mode. So a
             // remote or a keyboard shows the focus ring on it.
+            Spacer(Modifier.weight(1f))
             val logoSource = remember { MutableInteractionSource() }
             Row(
                 modifier = Modifier
@@ -81,13 +82,14 @@ fun HomeTopBar(viewmodel: HomeViewmodel, onTips: () -> Unit = {}) {
                     .padding(horizontal = Space.gapTight),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.infinite_logo),
-                    contentDescription = null,
-                    modifier = Modifier.size(48.dp).clip(Radius.panelShape),
-                )
-                Spacer(Modifier.width(Space.gap))
-                Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Image(
+                        painter = painterResource(Res.drawable.infinite_logo),
+                        contentDescription = null,
+                        modifier = Modifier.size(96.dp).clip(Radius.panelShape),
+                    )
+                    Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
+                }
             }
             Spacer(Modifier.weight(1f))
             GlyphButton(Icons.Outlined.Lightbulb, name = strings.tipsDidYaKnow) { onTips() }

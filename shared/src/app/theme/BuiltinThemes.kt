@@ -38,6 +38,36 @@ val CYBERPUNK = SaveableTheme(
     syncplayGradients = false
 )
 
+/** Zombie: green-black ground and toxic green accent. */
+val ZOMBIE = SaveableTheme(
+    name = "Zumbi",
+    primaryColor = Color(0xFF76FF03).toArgb(),
+    secondaryColor = Color(0xFF33691E).toArgb(),
+    tertiaryColor = Color(0xFF9CCC65).toArgb(),
+    neutralColor = Color(0xFF071207).toArgb(),
+    neutralVariantColor = Color(0xFF12240F).toArgb(),
+    contrast = 0.0,
+    isDark = true,
+    isAMOLED = true,
+    style = PaletteStyle.Neutral,
+    syncplayGradients = false
+)
+
+/** Synthwave: deep purple ground and hot pink accent. */
+val SYNTHWAVE = SaveableTheme(
+    name = "Synthwave",
+    primaryColor = Color(0xFFFF2E88).toArgb(),
+    secondaryColor = Color(0xFF7C4DFF).toArgb(),
+    tertiaryColor = Color(0xFFFF9100).toArgb(),
+    neutralColor = Color(0xFF12001F).toArgb(),
+    neutralVariantColor = Color(0xFF240046).toArgb(),
+    contrast = 0.0,
+    isDark = true,
+    isAMOLED = true,
+    style = PaletteStyle.Neutral,
+    syncplayGradients = false
+)
+
 /** The former default theme: the Trinity brand colors (ultraviolet, orchid, coral) seed a dark scheme. */
 val TRINITY = SaveableTheme(
     name = "Violet",
