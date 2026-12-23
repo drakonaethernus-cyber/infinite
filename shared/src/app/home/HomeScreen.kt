@@ -665,7 +665,6 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                         Modifier.weight(1f), zombie = Res.drawable.zombie_server, cardHeight = 132, wide = true,
                                     ) { page = HomePage.Server }
                                 }
-                                Spacer(Modifier.weight(1f))
                                 joinBlock()
                             } else {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
