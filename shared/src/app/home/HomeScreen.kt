@@ -834,7 +834,7 @@ private fun ShortcutKey(onSave: () -> Unit) {
                 .height(Space.touchMin)
                 .clip(Radius.controlShape)
                 // Opaque, so the explanation stays readable over the join key.
-                .background(p.ground)
+                .background(p.accent.copy(alpha = 0.07f))
                 .border(Space.hair, if (expanded) p.accent else p.rule, Radius.controlShape)
                 .clickable(interactionSource = source, indication = null, role = Role.Button) {
                     Feedback.tick()
@@ -1077,8 +1077,8 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
         modifier
             .height(cardHeight.dp)
             .clip(Radius.panelShape)
-            .background(p.ground)
-            .border(Space.hair, p.ink.copy(alpha = 0.08f), Radius.panelShape)
+            .background(p.accent.copy(alpha = 0.07f))
+            .border(Space.hair, p.accent.copy(alpha = 0.35f), Radius.panelShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.gutter),
     ) {
@@ -1089,7 +1089,7 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
         if (wide) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (zombie != null && LocalTheme.current.name == "Zumbi") {
-                    androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(56.dp).clip(Radius.panelShape))
+                    androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(84.dp).clip(Radius.panelShape))
                 } else {
                     Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(56.dp))
                 }
@@ -1101,7 +1101,7 @@ private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: 
             }
         } else {
             if (zombie != null && LocalTheme.current.name == "Zumbi") {
-                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(88.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
+                androidx.compose.foundation.Image(painterResource(zombie), contentDescription = null, modifier = Modifier.size(120.dp).clip(Radius.panelShape).align(Alignment.CenterHorizontally))
             } else {
                 Icon(icon, contentDescription = null, tint = p.accent, modifier = Modifier.size(64.dp).align(Alignment.CenterHorizontally))
             }
