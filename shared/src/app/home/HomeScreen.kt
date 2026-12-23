@@ -45,6 +45,12 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.MeetingRoom
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.Lan
 import androidx.compose.material.icons.outlined.MeetingRoom
@@ -67,6 +73,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -295,6 +302,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                 var port by form::port
                 var password by form::password
                 var error by remember { mutableStateOf<JoinError?>(null) }
+                var page by rememberSaveable { mutableStateOf(HomePage.None) }
                 // The hosted port is edited in the hosting panel, so a port error clears when that
                 // port changes.
                 LaunchedEffect(hostPort) { if (error == JoinError.PortRange && mode == ServerMode.Host) error = null }
@@ -346,8 +354,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                  * Identity: the two fields, stacked and as wide as the rows under them. On a short
                  * window they sit side by side in one row and hide their clear buttons, which
                  * would take the width that the names need. */
-                val identityBlock: @Composable (paired: Boolean) -> Unit = { paired ->
-                    PairOrStack(paired = paired, modifier = Modifier.fillMaxWidth()) {
+                val userBlock: @Composable (paired: Boolean) -> Unit = { paired ->
                         FormField(
                             label = strings.connectUsername,
                             help = strings.connectUsernameTooltip,
@@ -360,6 +367,8 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             onImeAction = { roomFocus.requestFocus() },
                             showClear = !paired,
                         )
+                }
+                val roomBlock: @Composable (paired: Boolean) -> Unit = { paired ->
                         FormField(
                             label = strings.connectRoomname,
                             help = strings.connectRoomnameTooltip,
@@ -386,6 +395,11 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             onImeAction = { focusManager.clearFocus(true) },
                             showClear = !paired,
                         )
+                }
+                val identityBlock: @Composable (paired: Boolean) -> Unit = { paired ->
+                    PairOrStack(paired = paired, modifier = Modifier.fillMaxWidth()) {
+                        userBlock(paired)
+                        roomBlock(paired)
                     }
                 }
 
@@ -548,6 +562,12 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             joinFocus = joinFocus,
                             onJoin = {
                                 error = validate()
+                                page = when (error) {
+                                    JoinError.Username -> HomePage.User
+                                    JoinError.Room -> HomePage.Room
+                                    null -> HomePage.None
+                                    else -> HomePage.Server
+                                }
                                 if (error == null) globalViewmodel.viewModelScope.launch(Dispatchers.Default) { viewmodel.joinRoom(currentConfig()) }
                             },
                             // A TV launcher cannot pin a shortcut, so a TV shows no shortcut key.
@@ -623,26 +643,66 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                         modifier = Modifier.fillMaxSize().imePadding().verticalScroll(formScroll).then(clearFocus),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        FormLayout(
-                            modifier = Modifier
-                                .widthIn(max = if (split) FORM_MAX_WIDTH * 2 + Space.gutter else FORM_MAX_WIDTH)
+                        val selectedEngineName by PLAYER_ENGINE.watchPref()
+                        Column(
+                            Modifier
+                                .widthIn(max = FORM_MAX_WIDTH)
                                 .fillMaxWidth()
                                 .heightIn(min = viewport)
-                                .padding(
-                                    start = Space.gutter,
-                                    end = Space.gutter,
-                                    top = if (evenGutter) Space.gutter else metrics.top,
-                                    bottom = if (evenGutter) Space.gutter else metrics.bottom,
-                                ),
-                            arrangement = arrangement,
-                            leftBlocks = 2,
-                            minGap = blockGap,
-                            maxGap = MAX_BLOCK_GAP,
+                                .padding(start = Space.gutter, end = Space.gutter, top = Space.gap, bottom = Space.gutter),
+                            verticalArrangement = Arrangement.spacedBy(Space.gap),
                         ) {
-                            identityBlock(pairIdentity)
-                            serverBlock()
-                            engineBlock(compactPicker)
-                            joinBlock()
+                            if (page == HomePage.None) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
+                                    HomeCard(Icons.Filled.Person, strings.connectUsername, username, Modifier.weight(1f)) { page = HomePage.User }
+                                    HomeCard(Icons.Filled.MeetingRoom, strings.connectRoomname, room, Modifier.weight(1f)) { page = HomePage.Room }
+                                }
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
+                                    HomeCard(
+                                        Icons.Filled.Dns,
+                                        strings.connectServer,
+                                        when (mode) {
+                                            ServerMode.Official -> strings.connectOfficial
+                                            ServerMode.Custom -> strings.connectCustom
+                                            ServerMode.Host -> strings.connectHostMine
+                                            null -> strings.connectServerPickNote
+                                        },
+                                        Modifier.weight(1f),
+                                    ) { page = HomePage.Server }
+                                    HomeCard(Icons.Filled.PlayCircle, strings.connectChooseVideoEngine, selectedEngineName, Modifier.weight(1f)) { page = HomePage.Engine }
+                                }
+                                Spacer(Modifier.weight(1f))
+                                joinBlock()
+                            } else {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(
+                                        Modifier.size(Space.touchMin).clip(Radius.controlShape)
+                                            .clickable(role = Role.Button) { page = HomePage.None },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = p.ink, modifier = Modifier.size(Space.glyphLarge))
+                                    }
+                                    Text(
+                                        when (page) {
+                                            HomePage.User -> strings.connectUsername
+                                            HomePage.Room -> strings.connectRoomname
+                                            HomePage.Server -> strings.connectServer
+                                            HomePage.Engine -> strings.connectChooseVideoEngine
+                                            HomePage.None -> ""
+                                        },
+                                        style = Type.display,
+                                        color = p.ink,
+                                    )
+                                }
+                                when (page) {
+                                    HomePage.User -> userBlock(false)
+                                    HomePage.Room -> roomBlock(false)
+                                    HomePage.Server -> serverBlock()
+                                    HomePage.Engine -> engineBlock(false)
+                                    HomePage.None -> {}
+                                }
+                                PrimaryAction(text = strings.save, modifier = Modifier.fillMaxWidth()) { page = HomePage.None }
+                            }
                         }
                     }
                 }
@@ -1012,4 +1072,29 @@ private fun JoinError.message(s: AppStrings): String = when (this) {
     JoinError.Address -> s.connectAddressEmptyError
     JoinError.Port -> s.connectPortEmptyError
     JoinError.PortRange -> s.connectPortRangeError
+}
+
+private enum class HomePage { None, User, Room, Server, Engine }
+
+@Composable
+private fun HomeCard(icon: ImageVector, title: String, value: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val p = palette
+    Column(
+        modifier
+            .height(168.dp)
+            .clip(Radius.panelShape)
+            .background(Color(0xFF0A0A0A))
+            .border(Space.hair, Color.White.copy(alpha = 0.08f), Radius.panelShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(Space.gutter),
+    ) {
+        Row(Modifier.fillMaxWidth()) {
+            Spacer(Modifier.weight(1f))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = p.inkFaint, modifier = Modifier.size(Space.glyph))
+        }
+        Icon(icon, contentDescription = null, tint = Color(0xFFE53935), modifier = Modifier.size(44.dp).align(Alignment.CenterHorizontally))
+        Spacer(Modifier.height(Space.gap))
+        Text(title, style = Type.label, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Text(value, style = Type.value, color = p.inkDim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
 }

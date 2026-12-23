@@ -6,9 +6,24 @@ import com.materialkolor.PaletteStyle
 
 
 val defaultTheme: SaveableTheme
-    get() = TRINITY
+    get() = INFINITE
 
-/** The default theme: the Trinity brand colors (ultraviolet, orchid, coral) seed a dark scheme. */
+/** Infinite Play: pure black, white ink and a strong red accent. */
+val INFINITE = SaveableTheme(
+    name = "Infinite",
+    primaryColor = Color(0xFFE53935).toArgb(),
+    secondaryColor = Color(0xFFB71C1C).toArgb(),
+    tertiaryColor = Color(0xFFFF5252).toArgb(),
+    neutralColor = Color.Black.toArgb(),
+    neutralVariantColor = Color.Black.toArgb(),
+    contrast = 0.0,
+    isDark = true,
+    isAMOLED = true,
+    style = PaletteStyle.Neutral,
+    syncplayGradients = false
+)
+
+/** The former default theme: the Trinity brand colors (ultraviolet, orchid, coral) seed a dark scheme. */
 val TRINITY = SaveableTheme(
     name = "Violet",
     primaryColor = Theming.NeoSP1.toArgb(),
@@ -93,7 +108,7 @@ val SILVER_LAKE = SaveableTheme(
  */
 fun SaveableTheme.migrated(custom: Collection<SaveableTheme>): SaveableTheme = when {
     this in custom -> this
-    name == "Trinity" -> TRINITY
+    name == "Trinity" || name == "Violet" -> INFINITE
     name == "PyncSlay" -> PYNCSLAY
     else -> this
 }

@@ -32,7 +32,7 @@ import app.uicomponents.frames.ModalSize
 import syncplaymobile.shared.generated.resources.delete
 import syncplaymobile.shared.generated.resources.edit
 
-val availableThemes = listOf(TRINITY, DAYLIGHT, SILVER_LAKE, PYNCSLAY, GrayOLED, ALLEY_LAMP)
+val availableThemes = listOf(INFINITE, TRINITY, DAYLIGHT, SILVER_LAKE, PYNCSLAY, GrayOLED, ALLEY_LAMP)
 
 /**
  * The theme picker, in a modal. Each 54dp row shows a miniature of the app in that theme, the

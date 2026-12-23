@@ -85,8 +85,8 @@ val LocalListMetrics = staticCompositionLocalOf { ListMetrics.Regular }
 object Radius {
     val none = 0.dp
     val tight = 2.dp
-    val control = 3.dp
-    val panel = 8.dp
+    val control = 12.dp
+    val panel = 16.dp
 
     val tightShape = RoundedCornerShape(tight)
     val controlShape = RoundedCornerShape(control)

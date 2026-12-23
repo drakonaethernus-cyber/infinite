@@ -1,6 +1,7 @@
 package app.home.components
 
 import app.uicomponents.LocalWindowControls
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,8 +42,9 @@ import app.theme.Type
 import app.theme.palette
 import app.uicomponents.controls.controlStates
 import app.theme.ThemeMenu
-import app.uicomponents.SynkplayLogo
-import app.uicomponents.SyncplayishText
+import org.jetbrains.compose.resources.painterResource
+import syncplaymobile.shared.generated.resources.Res
+import syncplaymobile.shared.generated.resources.infinite_logo
 import app.uicomponents.controls.GlyphButton
 import app.uicomponents.controls.Rule
 import app.uicomponents.controls.SettingsGlyph
@@ -78,19 +80,17 @@ fun HomeTopBar(viewmodel: HomeViewmodel) {
                     .padding(horizontal = Space.gapTight),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SynkplayLogo(modifier = Modifier.size(40.dp))
+                Image(
+                    painter = painterResource(Res.drawable.infinite_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(40.dp).clip(Radius.panelShape),
+                )
                 Spacer(Modifier.width(Space.gap))
-                // The version is plain faint text beside the wordmark, on the same baseline.
-                Row {
-                    SyncplayishText(string = appName, size = 20f, modifier = Modifier.alignByBaseline())
-                    Spacer(Modifier.width(Space.gapTight))
-                    Text("v" + KiteBuildConfig.APP_VERSION, style = Type.value, color = palette.inkFaint, maxLines = 1, modifier = Modifier.alignByBaseline())
-                }
+                Text(appName, style = Type.display, color = palette.ink, maxLines = 1)
             }
             Spacer(Modifier.weight(1f))
             GlyphButton(Icons.Outlined.Palette, name = strings.themePopupSelectATheme) { themeOpen = true }
             GlyphButton(SettingsGlyph, name = strings.settingsTitle) { globalViewmodel.backstack.add(Screen.Settings()) }
         }
-        Rule()
     }
 }
