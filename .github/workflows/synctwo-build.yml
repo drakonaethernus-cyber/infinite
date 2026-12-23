@@ -1,0 +1,41 @@
+---
+name: SyncTwo Build
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  KOTLIN_CLI_NO_WELCOME_BANNER: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Cache the Kotlin Toolchain downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/JetBrains/Kotlin
+          key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', '**/module.yaml', '*.module-template.yaml', 'libs.versions.toml', 'build-plugins/**/plugin.yaml') }}
+          restore-keys: kotlin-toolchain-${{ runner.os }}-
+
+      - name: Build debug APK
+        run: ./kotlin build -m androidApp -p android
+
+      - name: Publish APK to synctwo-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk synctwo.apk
+          gh release view synctwo-latest >/dev/null 2>&1 || gh release create synctwo-latest --title "SyncTwo (mais recente)" --notes "Build automatica do SyncTwo."
+          gh release upload synctwo-latest synctwo.apk --clobber
