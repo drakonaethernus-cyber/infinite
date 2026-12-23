@@ -641,6 +641,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                             verticalArrangement = Arrangement.spacedBy(Space.gap),
                         ) {
                             if (page == HomePage.None) {
+                                Spacer(Modifier.weight(1f))
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
                                     HomeCard(Icons.Filled.Person, "Usuário", username, Modifier.weight(1f), zombie = Res.drawable.zombie_user) { page = HomePage.User }
                                     HomeCard(Icons.Filled.MeetingRoom, "Sala", room, Modifier.weight(1f), zombie = Res.drawable.zombie_room) { page = HomePage.Room }
