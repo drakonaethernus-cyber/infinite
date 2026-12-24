@@ -249,6 +249,9 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
     val playerIsReady by viewmodel.playerManager.isPlayerReady.collectAsState()
     val focusManager = LocalFocusManager.current
     val roomDensity = LocalDensity.current
+    // Read here, in composition: the tap handler below is not a @Composable context, so it
+    // cannot call WindowInsets.ime or softKeyboardVisible() itself.
+    val keyboardOpen by rememberUpdatedState(WindowInsets.ime.getBottom(roomDensity) > 0 || softKeyboardVisible())
     // Where the room box sits in the window. Read only by its press handler, never in composition.
     val roomOrigin = remember { mutableStateOf(Offset.Zero) }
     val isInPipMode = viewmodel.uiState.collectPipFillsWindow()
@@ -347,7 +350,6 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
                             // stage and the HUD, never on the HUD layer itself: a full-screen
                             // pointer layer over the stage would swallow the taps of the stage
                             // controls (Transmitir arquivo/link) composed under the HUD.
-                            val keyboardOpen = WindowInsets.ime.getBottom(roomDensity) > 0 || softKeyboardVisible()
                             when {
                                 keyboardOpen -> focusManager.clearFocus(force = true)
                                 viewmodel.uiState.visibleHUD.value -> if (playerIsReady) viewmodel.uiState.visibleHUD.value = false
