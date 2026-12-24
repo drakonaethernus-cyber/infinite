@@ -30,6 +30,8 @@ import org.webrtc.VideoTrack
 import java.nio.ByteBuffer
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
 /**
@@ -57,37 +59,54 @@ class RtcStreamer(
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val egl: EglBase = EglBase.create()
-    private val factory: PeerConnectionFactory
+    // Setup/teardown da transmissão e PeerConnections fora da main thread:
+    // criar factory/player/conexão na main travava a sala (ANR ao abrir vídeo).
+    private val executor = Executors.newSingleThreadExecutor { r -> Thread(r, "infinite-stream") }
+    private val generation = AtomicInteger(0)
+    @Volatile private var factory: PeerConnectionFactory? = null
     private val peers = ConcurrentHashMap<String, PeerConnection>()
     private val audioChannels = ConcurrentHashMap<String, DataChannel>()
     private val pendingPieces = ConcurrentHashMap<String, MutableList<StreamSignal.Piece>>()
 
     // Lado dono
-    private var player: MediaPlayer? = null
-    private var helper: SurfaceTextureHelper? = null
-    private var videoSource: VideoSource? = null
-    private var localTrack: VideoTrack? = null
+    @Volatile private var player: MediaPlayer? = null
+    @Volatile private var helper: SurfaceTextureHelper? = null
+    @Volatile private var videoSource: VideoSource? = null
+    @Volatile private var localTrack: VideoTrack? = null
     @Volatile private var audioPumpRunning = false
     @Volatile private var audioSeekToMs: Long = -1L
-    var isStreaming = false
+    @Volatile var isStreaming = false
         private set
-    var isPlaying = false
+    @Volatile var isPlaying = false
         private set
-    private var currentSource: StreamSource? = null
+    @Volatile private var currentSource: StreamSource? = null
 
     // Lado espectador
     private var pcmTrack: AudioTrack? = null
     private var pcmRate = 0
     private var pcmChannels = 0
 
-    init {
-        PeerConnectionFactory.initialize(
-            PeerConnectionFactory.InitializationOptions.builder(context).createInitializationOptions()
-        )
-        factory = PeerConnectionFactory.builder()
-            .setVideoEncoderFactory(DefaultVideoEncoderFactory(egl.eglBaseContext, true, true))
-            .setVideoDecoderFactory(DefaultVideoDecoderFactory(egl.eglBaseContext))
-            .createPeerConnectionFactory()
+    /** Cria a factory na 1ª vez (carrega lib nativa: nunca na main thread). */
+    private fun ensureFactory(): PeerConnectionFactory = factory ?: synchronized(this) {
+        factory ?: run {
+            PeerConnectionFactory.initialize(
+                PeerConnectionFactory.InitializationOptions.builder(context).createInitializationOptions()
+            )
+            PeerConnectionFactory.builder()
+                .setVideoEncoderFactory(DefaultVideoEncoderFactory(egl.eglBaseContext, true, true))
+                .setVideoDecoderFactory(DefaultVideoDecoderFactory(egl.eglBaseContext))
+                .createPeerConnectionFactory()
+                .also { factory = it }
+        }
+    }
+
+    private fun onStreamThread(block: () -> Unit) {
+        runCatching { executor.execute(block) }
+    }
+
+    /** Status sempre na main (mexe em estado da tela). */
+    private fun status(text: String) {
+        main.post { onStatus(text) }
     }
 
     fun eglContext() = egl.eglBaseContext
@@ -98,9 +117,19 @@ class RtcStreamer(
     // ---------------------------------------------------------------- dono
 
     fun startStreaming(source: StreamSource) {
-        stopStreaming(notify = false)
+        val gen = generation.incrementAndGet()
+        isStreaming = true
+        status("Abrindo ${source.label}…")
+        onStreamThread { setupStreaming(source, gen) }
+    }
+
+    private fun setupStreaming(source: StreamSource, gen: Int) {
+        teardownStreaming()
+        if (gen != generation.get()) return
         currentSource = source
-        val src = factory.createVideoSource(false)
+        val src = ensureFactory().createVideoSource(false)
+        // Teto 720p/30fps: resolução cheia saturava a CPU e travava a tela.
+        src.adaptOutputFormat(1280, 720, 30)
         videoSource = src
         val h = SurfaceTextureHelper.create("InfiniteStream", egl.eglBaseContext)
         helper = h
@@ -109,7 +138,7 @@ class RtcStreamer(
         // setTextureSize (não setDefaultBufferSize direto): o helper só entrega
         // frames depois de saber o tamanho; sem isso descarta tudo e fica preto.
         h.setTextureSize(1280, 720)
-        localTrack = factory.createVideoTrack("video0", src)
+        localTrack = ensureFactory().createVideoTrack("video0", src)
 
         val mp = MediaPlayer()
         player = mp
@@ -119,33 +148,40 @@ class RtcStreamer(
                 is StreamSource.DirectUrl -> mp.setDataSource(source.url)
             }
         } catch (e: Exception) {
-            onStatus("Não consegui abrir essa fonte: ${e.message}")
-            stopStreaming(notify = false)
+            status("Não consegui abrir essa fonte: ${e.message}")
+            isStreaming = false
+            teardownStreaming()
             return
         }
         mp.setSurface(Surface(h.surfaceTexture))
         mp.setOnPreparedListener {
-            val w = it.videoWidth.takeIf { v -> v > 0 } ?: 1280
-            val vh = it.videoHeight.takeIf { v -> v > 0 } ?: 720
+            if (gen != generation.get()) {
+                runCatching { it.release() }
+                return@setOnPreparedListener
+            }
+            val rawW = it.videoWidth.takeIf { v -> v > 0 } ?: 1280
+            val rawH = it.videoHeight.takeIf { v -> v > 0 } ?: 720
+            // Captura no máximo 720p (mantendo proporção, dimensões pares).
+            val scale = minOf(1f, 1280f / rawW, 720f / rawH)
+            val w = ((rawW * scale).toInt() / 2 * 2).coerceAtLeast(2)
+            val vh = ((rawH * scale).toInt() / 2 * 2).coerceAtLeast(2)
             h.setTextureSize(w, vh)
             it.start()
             isPlaying = true
-            onStatus("Transmitindo: ${source.label}")
+            status("Transmitindo: ${source.label}")
             startAudioPump(source)
             // Avisa a sala; quem estiver dentro pede com HELLO.
             sendSignal("*", "STATE\nstreaming")
         }
         mp.setOnCompletionListener {
             isPlaying = false
-            onStatus("Transmissão terminou")
+            status("Transmissão terminou")
             sendSignal("*", "STATE\nended")
         }
         mp.setOnErrorListener { _, what, extra ->
-            onStatus("Erro ao tocar a fonte ($what/$extra). Link do Drive grande ou site qualquer não abre aqui.")
+            status("Erro ao tocar a fonte ($what/$extra). Link do Drive grande ou site qualquer não abre aqui.")
             true
         }
-        onStatus("Abrindo ${source.label}…")
-        isStreaming = true
         mp.prepareAsync()
     }
 
@@ -173,6 +209,11 @@ class RtcStreamer(
     fun stopStreaming(notify: Boolean = true) {
         if (notify && isStreaming) sendSignal("*", "STATE\nstopped")
         isStreaming = false
+        generation.incrementAndGet()
+        onStreamThread { teardownStreaming() }
+    }
+
+    private fun teardownStreaming() {
         isPlaying = false
         audioPumpRunning = false
         runCatching { player?.release() }
@@ -223,6 +264,14 @@ class RtcStreamer(
                 val info = MediaCodec.BufferInfo()
                 var inputDone = false
                 while (audioPumpRunning) {
+                    if (audioChannels.isEmpty()) {
+                        // Sem espectador não decodifica à toa (era decode duplo
+                        // saturando a CPU); ao entrar alguém, retoma da posição atual.
+                        audioSeekToMs = runCatching { player?.currentPosition?.toLong() }
+                            .getOrNull() ?: audioSeekToMs
+                        Thread.sleep(200)
+                        continue
+                    }
                     val seek = audioSeekToMs
                     if (seek >= 0) {
                         audioSeekToMs = -1
@@ -267,7 +316,7 @@ class RtcStreamer(
                 }
             } catch (_: Exception) {
                 // Sem áudio decodificável: vídeo continua, limitação avisada na tela.
-                main.post { onStatus("Transmitindo sem áudio (não consegui decodificar o som dessa fonte)") }
+                status("Transmitindo sem áudio (não consegui decodificar o som dessa fonte)")
             } finally {
                 runCatching { codec?.stop() }
                 runCatching { codec?.release() }
@@ -296,14 +345,14 @@ class RtcStreamer(
 
     fun askToWatch() {
         sendSignal("*", "HELLO\n${myName()}")
-        onStatus("Pedindo a transmissão…")
+        status("Pedindo a transmissão…")
     }
 
     fun stopWatching() {
         peers.values.forEach { runCatching { it.close() } }
         peers.clear()
         audioChannels.clear()
-        onRemoteTrack(null)
+        main.post { onRemoteTrack(null) }
         runCatching { pcmTrack?.release() }
         pcmTrack = null
         pcmRate = 0
@@ -361,7 +410,7 @@ class RtcStreamer(
         val payload = StreamSignal.decode(list) ?: return
         val type = payload.substringBefore('\n')
         val body = payload.substringAfter('\n', "")
-        main.post {
+        onStreamThread {
             when (type) {
                 "HELLO" -> if (isStreaming) offerTo(from)
                 "OFFER" -> answerOffer(from, body)
@@ -374,7 +423,7 @@ class RtcStreamer(
                         peers[from]?.addIceCandidate(IceCandidate(p[0], p[1].toIntOrNull() ?: 0, p[2]))
                     }
                 }
-                "STATE" -> onStatus(
+                "STATE" -> status(
                     when (body) {
                         "streaming" -> "O dono começou a transmitir"
                         "paused" -> "O dono pausou"
@@ -387,7 +436,7 @@ class RtcStreamer(
                 "BYE" -> {
                     peers.remove(from)?.close()
                     audioChannels.remove(from)
-                    onRemoteTrack(null)
+                    main.post { onRemoteTrack(null) }
                 }
             }
         }
@@ -401,7 +450,7 @@ class RtcStreamer(
                 PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302").createIceServer(),
             )
         )
-        val pc = factory.createPeerConnection(config, object : PeerConnection.Observer {
+        val pc = ensureFactory().createPeerConnection(config, object : PeerConnection.Observer {
             override fun onIceCandidate(candidate: IceCandidate) {
                 sendSignal(
                     remote,
@@ -412,7 +461,7 @@ class RtcStreamer(
                 val track = transceiver.receiver.track()
                 if (track is VideoTrack) main.post {
                     onRemoteTrack(track)
-                    onStatus("Assistindo à transmissão")
+                    status("Assistindo à transmissão")
                 }
             }
             override fun onDataChannel(channel: DataChannel) {
@@ -427,7 +476,7 @@ class RtcStreamer(
             override fun onSignalingChange(state: PeerConnection.SignalingState) {}
             override fun onIceConnectionChange(state: PeerConnection.IceConnectionState) {
                 if (state == PeerConnection.IceConnectionState.FAILED) {
-                    main.post { onStatus("Não conectou com $remote (rede fechada dos dois lados?)") }
+                    status("Não conectou com $remote (rede fechada dos dois lados?)")
                 }
             }
             override fun onIceConnectionReceivingChange(receiving: Boolean) {}
@@ -471,10 +520,16 @@ class RtcStreamer(
     }
 
     fun release() {
-        stopStreaming(notify = false)
-        stopWatching()
-        runCatching { factory.dispose() }
-        runCatching { egl.release() }
+        isStreaming = false
+        generation.incrementAndGet()
+        onStreamThread {
+            teardownStreaming()
+            stopWatching()
+            runCatching { factory?.dispose() }
+            factory = null
+            runCatching { egl.release() }
+        }
+        executor.shutdown()
     }
 
     companion object {
