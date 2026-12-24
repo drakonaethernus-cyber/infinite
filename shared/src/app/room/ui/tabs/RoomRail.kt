@@ -191,9 +191,6 @@ fun RoomTabRow(modifier: Modifier = Modifier) {
     val clicks = remember(ui, viewmodel) { RailClicks(ui, viewmodel, scope) }
     val tabs = buildList {
         if (!solo) add(RailCell(Icons.Filled.Groups, strings.roomCardTitleUserInfo, stateUserInfo, clicks.people))
-        if (!solo && playerIsReady && sharedPlaylists) {
-            add(RailCell(Icons.AutoMirrored.Filled.PlaylistPlay, strings.roomSharedPlaylist, statePlaylist, clicks.playlist))
-        }
         if (playerIsReady) add(RailCell(Icons.Filled.Tune, strings.roomCardTitleInRoomPrefs, statePrefs, clicks.prefs))
         add(RailCell(MoreGlyph, strings.roomRailMore, more, clicks.morePage))
     }
@@ -376,9 +373,6 @@ fun RoomRail(modifier: Modifier = Modifier, horizontal: Boolean = false) {
             add(RailCell(Icons.Filled.Tune, strings.roomCardTitleInRoomPrefs, statePrefs, clicks.prefs))
         }
         if (!solo) {
-            if (playerIsReady && sharedPlaylists) {
-                add(RailCell(Icons.AutoMirrored.Filled.PlaylistPlay, strings.roomSharedPlaylist, statePlaylist, clicks.playlist))
-            }
             add(RailCell(Icons.Filled.Groups, strings.roomCardTitleUserInfo, stateUserInfo, clicks.people))
         }
         add(RailCell(Icons.Filled.Lock, strings.roomLock, onClick = clicks.lock))

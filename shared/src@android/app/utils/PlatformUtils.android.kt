@@ -32,10 +32,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.documentfile.provider.DocumentFile
 import app.player.PlayerEngine
-import app.player.exo.ExoEngine
-import app.player.kite.AndroidKiteMediaResolver
-import app.player.kite.KiteEngine
-import app.player.mpv.MpvEngine
+import app.player.NullEngine
 import app.preferences.Preferences.NETWORK_ENGINE
 import app.preferences.value
 import app.protocol.network.KtorNetworkManager
@@ -88,7 +85,7 @@ actual val httpClient: HttpClient by lazy {
 }
 
 /** Media player engines on Android: ExoPlayer, mpv and KitePlayer. */
-actual val availablePlatformPlayerEngines: List<PlayerEngine> = listOf(MpvEngine)
+actual val availablePlatformPlayerEngines: List<PlayerEngine> = listOf(NullEngine)
 
 actual fun RoomViewmodel.instantiateNetworkManager(): NetworkManager {
     val preferredEngine = NETWORK_ENGINE.value()

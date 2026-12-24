@@ -74,9 +74,6 @@ dependencies@nonWeb:
   - $libs.ktor.network
   - $libs.ktor.network.tls
   # KitePlayer, the experimental video engine with KiteFFmpeg inside
-  - $libs.kiteplayer.compose
-  - $libs.kiteplayer.audioviz
-  - $libs.kiteplayer.network
   # KiteAudio for voice chat: Opus packets, the speaker and the microphone
   - $libs.kiteaudio.codec
   - $libs.kiteaudio.output
@@ -101,23 +98,6 @@ dependencies@android:
   - $libs.netty.transport
   # TLS 1.3, also on older Android versions
   - $libs.conscrypt
-  # ExoPlayer (Media3)
-  - $libs.m3.exo
-  - $libs.m3.exo.dash
-  - $libs.m3.exo.hls
-  - $libs.m3.exo.rtsp
-  - $libs.m3.datasource.okhttp
-  - $libs.m3.ui
-  - $libs.m3.extractor
-  - $libs.m3.decoder
-  - $libs.m3.datasource
-  - $libs.m3.common
-  - $libs.m3.session
-  # The FFmpeg audio decoders of ExoPlayer: the Media3 FFmpeg extension (docs/ffmpeg-extension.md)
-  - $libs.m3.decoder.ffmpeg
-  # libmpv: the mpv video engine (full build only, see androidApp/module.yaml)
-  - $libs.libmpvkt
-  - $libs.libmpvkt.view
   # The HTTP engine of Ktor on Android
   - $libs.ktor.client.okhttp
 

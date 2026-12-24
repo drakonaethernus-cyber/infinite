@@ -346,8 +346,7 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
                                     bottom = (origin.y + layout.size.height).roundToInt(),
                                 )
                             }
-                            .alpha(if (hasVideo) 1f else 0f)
-                            .background(Color(videoBackground)),
+                            
                         onPlayerReady = {
                             platformCallback.mediaSessionInitialize(viewmodel)
                             viewmodel.uiState.watchBackgroundSoundReadiness()
@@ -834,8 +833,8 @@ private fun RoomHud(
             // player is ready, chat and navigation stay usable, but the player tools are not
             // composed.
             side = if (playerIsReady) ({ RoomSidePanels(Modifier.fillMaxSize(), tall = tall) }) else null,
-            bottom = if (playerIsReady) ({ RoomBottomBarSection(modifier = Modifier.fillMaxWidth()) }) else null,
-            center = { if (playerIsReady) RoomTransportKeys() else ProgressBar(progress = null) },
+            bottom = null,
+            center = { if (!playerIsReady) ProgressBar(progress = null) },
         )
     }
     }
@@ -867,33 +866,9 @@ private fun BoxScope.PortraitStageControls(
 ) {
     val ui = LocalRoomUiState.current
     val controlsPage by ui.controlPanel.collectAsState()
-    if (playerIsReady) {
-        Box(Modifier.align(Alignment.TopEnd).focusGroup().then(controls)) { RoomControlPanelButton(Modifier, active = controlsPage) }
-    }
     when {
         !playerIsReady -> Box(Modifier.align(Alignment.Center).focusGroup().then(controls)) { ProgressBar(progress = null) }
-        hasVideo -> {
-            Box(Modifier.align(Alignment.Center).focusGroup().then(controls)) { RoomTransportKeys(row = true) }
-            Row(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().focusGroup().then(controls).padding(horizontal = Space.gapTight),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (platformCallback.showsRoomViewKey) RoomFullScreenKey(tall = true)
-                RoomSeekbar(modifier = Modifier.weight(1f))
-                PortraitAddKey()
-            }
-        }
-        // Before a file loads, the add key is the main control. It sits low in the stage, under the
-        // logo, and opens the add media page.
         else -> {
-            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = Space.gap).focusGroup().then(controls)) {
-                AddVideoButton(
-                    modifier = Modifier.focusRequester(ui.mediaKeyFocus).focusRequester(initialFocusRequester),
-                    expanded = true,
-                    onClick = { ui.toggleAddMedia(true) },
-                )
-            }
-            // The full-screen key keeps its corner, or a room with no file has no way back to landscape (#249).
             if (platformCallback.showsRoomViewKey) {
                 Box(Modifier.align(Alignment.BottomStart).padding(start = Space.gapTight).focusGroup().then(controls)) {
                     RoomFullScreenKey(tall = true)

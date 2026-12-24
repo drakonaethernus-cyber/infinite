@@ -33,7 +33,6 @@ import app.home.JoinConfig
 import app.i18n.Localization
 import app.i18n.SystemAppLanguage
 import app.player.Playback
-import app.player.exo.ExoImpl
 import app.preferences.Preferences.DISPLAY_LANG
 import app.preferences.arePreferencesLoaded
 import app.preferences.flow
@@ -300,7 +299,6 @@ class SyncplayActivity : ComponentActivity() {
             val room = roomViewmodel ?: return@launch
             if (!room.playerManager.isPlayerReady.value) return@launch
             val ccsize = SUBTITLE_SIZE.value()
-            (room.player as? ExoImpl)?.retweakSubtitleAppearance(ccsize.toFloat())
         }
     }
 
@@ -309,12 +307,6 @@ class SyncplayActivity : ComponentActivity() {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         roomViewmodel?.uiState?.hasEnteredPipMode?.value = isInPictureInPictureMode
         if (isInPictureInPictureMode) hudHiddenForWindow = false
-        val exo = roomViewmodel?.takeIf { it.playerManager.isPlayerReady.value }?.player as? ExoImpl
-        if (isInPictureInPictureMode) {
-            exo?.fitSubtitlesToPictureInPicture()
-        } else if (exo != null) {
-            lifecycleScope.launch(Dispatchers.Main) { exo.changeSubtitleSize(SUBTITLE_SIZE.value()) }
-        }
         /* Closing the small window stops the activity while it is still in PiP, so the stop hook
          * skipped it. The room has left the screen now, so the stop runs here. */
         if (!isInPictureInPictureMode && !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {

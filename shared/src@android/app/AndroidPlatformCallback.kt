@@ -24,10 +24,6 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import app.home.HomeViewmodel
-import androidx.media3.session.MediaSession
-import app.player.RoomMediaSessionHolder
-import app.player.RoomMediaSessionPlayer
-import app.player.SyncplayMediaSessionService
 import app.server.SyncplayServerService
 import app.home.JoinConfig
 import app.utils.appName
@@ -77,80 +73,16 @@ internal class AndroidPlatformCallback(
         get() = !isTelevision() &&
             (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA || appContext.resources.configuration.smallestScreenWidthDp < 600)
 
-    @OptIn(androidx.media3.common.util.UnstableApi::class)
-    override fun mediaSessionInitialize(viewmodel: app.room.RoomViewmodel) {
-        val a = activity ?: return
-        // The engine calls this each time it creates its video view, also after Android recreates
-        // the Activity. The room keeps its session then, because the session reads the room.
-        if (!RoomMediaSessionHolder.isFor(viewmodel)) {
-            // Media3 allows one live session per ID, so release the old session before the build.
-            // The voice state stays: this room may have turned voice on before its engine started.
-            RoomMediaSessionHolder.releaseSession()
-            // Build the session here and leave it in RoomMediaSessionHolder for the service,
-            // because the player behind it is whichever engine the room built.
-            val player = RoomMediaSessionPlayer(viewmodel, android.os.Looper.getMainLooper())
-            // A tap on the notification brings the room back. The session offers no other control.
-            val openRoom = android.app.PendingIntent.getActivity(
-                appContext, 0,
-                Intent(appContext, SyncplayActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
-            )
-            RoomMediaSessionHolder.install(MediaSession.Builder(appContext, player).setSessionActivity(openRoom).build())
-            // Android refused the foreground: a room away from the screen cannot play, so it holds.
-            RoomMediaSessionHolder.onForegroundRefused = {
-                if (viewmodel.uiState.isAway) viewmodel.uiState.hold(app.room.HoldReason.ListeningEnded)
-            }
-            // The notification keys. Talk asks for nothing new: it shows only when the service already holds the microphone.
-            RoomMediaSessionHolder.voiceAction = { mode ->
-                viewmodel.viewModelScope.launch(kotlinx.coroutines.Dispatchers.Main) { viewmodel.chooseVoiceMode(mode) }
-            }
-            RoomMediaSessionHolder.leave = {
-                viewmodel.viewModelScope.launch(kotlinx.coroutines.Dispatchers.Main) { viewmodel.goHome() }
-            }
-            app.player.AwayListening.watchHeadphones(appContext, viewmodel)
-            // A new picture shape reshapes the picture-in-picture window. A moved picture (a turn
-            // of the device) moves the window's start.
-            viewmodel.viewModelScope.launch(kotlinx.coroutines.Dispatchers.Main) {
-                @OptIn(kotlinx.coroutines.FlowPreview::class)
-                val moves = app.room.VideoBounds.changes.debounce(BOUNDS_SETTLE)
-                combine(viewmodel.playerManager.videoAspect, moves) { _, _ -> }
-                    .collect { activity?.updatePiPParams() }
-            }
-        }
-        // The service enters the foreground itself when the room needs it (sound or voice away from
-        // the screen). startForegroundService here would start Android's startForeground deadline
-        // before the room needs it.
-        a.startService(Intent(a, SyncplayMediaSessionService::class.java))
-    }
+    override fun mediaSessionInitialize(viewmodel: app.room.RoomViewmodel) {}
 
     /* A television is the shared screen, so it never plays away from it. */
     override val supportsBackgroundSound: Boolean
         get() = !isTelevision()
 
-    @OptIn(androidx.media3.common.util.UnstableApi::class)
-    override fun backgroundSoundReady(ready: Boolean) {
-        RoomMediaSessionHolder.setReadyOnScreen(ready)
-    }
-
-    @OptIn(androidx.media3.common.util.UnstableApi::class)
-    override fun onListeningAway(viewmodel: app.room.RoomViewmodel, active: Boolean) {
-        RoomMediaSessionHolder.setListeningAway(active)
-        app.player.AwayListening.update(appContext, viewmodel, active)
-    }
-
-    @OptIn(androidx.media3.common.util.UnstableApi::class)
-    override fun onRoomVoice(viewmodel: app.room.RoomViewmodel, mode: app.voice.protocol.VoiceMode) {
-        RoomMediaSessionHolder.setVoice(mode)
-        app.player.AwayListening.voice(appContext, mode != app.voice.protocol.VoiceMode.Off)
-    }
-
-    @OptIn(androidx.media3.common.util.UnstableApi::class)
-    override fun mediaSessionFinalize() {
-        app.player.AwayListening.watchHeadphones(appContext, null)
-        app.player.AwayListening.voice(appContext, false)
-        RoomMediaSessionHolder.clear()
-        appContext.stopService(Intent(appContext, SyncplayMediaSessionService::class.java))
-    }
+    override fun backgroundSoundReady(ready: Boolean) {}
+    override fun onListeningAway(viewmodel: app.room.RoomViewmodel, active: Boolean) {}
+    override fun onRoomVoice(viewmodel: app.room.RoomViewmodel, mode: app.voice.protocol.VoiceMode) {}
+    override fun mediaSessionFinalize() {}
 
     // These three use the application context: the server goes on after its activity is swiped
     // away, and its notification must still follow it (#304).
