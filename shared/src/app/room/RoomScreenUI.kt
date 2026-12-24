@@ -345,8 +345,7 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
                                     right = (origin.x + layout.size.width).roundToInt(),
                                     bottom = (origin.y + layout.size.height).roundToInt(),
                                 )
-                            }
-                            
+                            },
                         onPlayerReady = {
                             platformCallback.mediaSessionInitialize(viewmodel)
                             viewmodel.uiState.watchBackgroundSoundReadiness()
