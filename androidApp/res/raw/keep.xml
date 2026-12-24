@@ -4,4 +4,4 @@
      resources come from the Media3 session library: the room notification uses its icon and the
      name of its channel. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_launcher_foreground,@drawable/ic_pause,@drawable/ic_play,@layout/exoview,@layout/exoview_surface,@drawable/media3_notification_small_icon,@string/default_notification_channel_name" />
+    tools:keep="@drawable/ic_launcher_foreground,@drawable/ic_pause,@drawable/ic_play" />
