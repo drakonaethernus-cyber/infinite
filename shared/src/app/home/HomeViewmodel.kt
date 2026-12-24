@@ -51,6 +51,10 @@ class HomeViewmodel(val backStack: SnapshotStateList<Screen>) : ViewModel() {
         withContext(ioDispatcher) { joinConfig?.save() }
     }
 
+    fun saveForm(config: JoinConfig) {
+        viewModelScope.launch(ioDispatcher) { config.save() }
+    }
+
     val notices = NoticeQueue()
 
     fun snackItAsync(string: String, abruptly: Boolean = true) {

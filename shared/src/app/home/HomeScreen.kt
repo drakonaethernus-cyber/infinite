@@ -690,7 +690,7 @@ fun HomeScreenUI(viewmodel: HomeViewmodel) {
                                     HomePage.Engine -> engineBlock(false)
                                     HomePage.None -> {}
                                 }
-                                PrimaryAction(text = strings.save, onClick = { page = HomePage.None }, modifier = Modifier.fillMaxWidth())
+                                PrimaryAction(text = strings.save, onClick = { runCatching { viewmodel.saveForm(currentConfig()) }; page = HomePage.None }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
