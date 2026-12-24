@@ -30,6 +30,8 @@ import app.room.OSDCategory
 import app.room.RoomViewmodel
 import app.room.models.isolated
 import app.room.toFileData
+import app.server.model.RoomPasswordProvider
+import app.utils.generateRoomPassword
 import app.utils.LocalNetworkAccess
 import app.utils.SyncClock
 import app.utils.loggy
@@ -363,6 +365,9 @@ class RoomCallback(val viewmodel: RoomViewmodel) : AbstractManager(viewmodel) {
         // operator, and forcePositionUpdate reverts their pause and seek attempts.
         if (session.currentRoom.startsWith("+") && session.currentOperatorPassword.isNotEmpty()) {
             dispatcher.identifyAsOperator(session.currentOperatorPassword)
+        } else if (!session.currentRoom.startsWith("+")) {
+            protocol.beginRoomChange()
+            network.sendAsync(WireMessage.controllerAuth(room = RoomPasswordProvider.baseName(session.currentRoom), password = generateRoomPassword()))
         }
     }
 
