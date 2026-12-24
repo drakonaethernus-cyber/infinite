@@ -22,3 +22,4 @@ O Infinite Play sincroniza o play, a pausa e o tempo do vídeo entre você e seu
 ## Sobre
 
 Cliente Syncplay para Android, escrito em Kotlin e Compose. Fork do syncplay-mobile, mantido de forma independente.
+
