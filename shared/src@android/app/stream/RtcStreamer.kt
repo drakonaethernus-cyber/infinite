@@ -106,7 +106,9 @@ class RtcStreamer(
         helper = h
         src.capturerObserver.onCapturerStarted(true)
         h.startListening { frame -> src.capturerObserver.onFrameCaptured(frame) }
-        h.surfaceTexture.setDefaultBufferSize(1280, 720)
+        // setTextureSize (não setDefaultBufferSize direto): o helper só entrega
+        // frames depois de saber o tamanho; sem isso descarta tudo e fica preto.
+        h.setTextureSize(1280, 720)
         localTrack = factory.createVideoTrack("video0", src)
 
         val mp = MediaPlayer()
@@ -125,7 +127,7 @@ class RtcStreamer(
         mp.setOnPreparedListener {
             val w = it.videoWidth.takeIf { v -> v > 0 } ?: 1280
             val vh = it.videoHeight.takeIf { v -> v > 0 } ?: 720
-            h.surfaceTexture.setDefaultBufferSize(w, vh)
+            h.setTextureSize(w, vh)
             it.start()
             isPlaying = true
             onStatus("Transmitindo: ${source.label}")
