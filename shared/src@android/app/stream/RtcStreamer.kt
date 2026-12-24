@@ -104,7 +104,8 @@ class RtcStreamer(
         videoSource = src
         val h = SurfaceTextureHelper.create("InfiniteStream", egl.eglBaseContext)
         helper = h
-        h.startListening(src.capturerObserver)
+        src.capturerObserver.onCapturerStarted(true)
+        h.startListening { frame -> src.capturerObserver.onFrameCaptured(frame) }
         h.surfaceTexture.setDefaultBufferSize(1280, 720)
         localTrack = factory.createVideoTrack("video0", src)
 
@@ -163,7 +164,7 @@ class RtcStreamer(
     fun seekBy(deltaMs: Long) {
         val mp = player ?: return
         val target = (mp.currentPosition + deltaMs).coerceAtLeast(0)
-        mp.seekTo(target)
+        mp.seekTo(target.toInt())
         audioSeekToMs = target.toLong()
     }
 
