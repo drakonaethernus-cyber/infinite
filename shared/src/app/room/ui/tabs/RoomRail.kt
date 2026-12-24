@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Share
@@ -97,6 +98,7 @@ import app.uicomponents.controls.pressFeedback
 import app.home.InviteLink
 import kotlinx.coroutines.flow.collectLatest
 import app.room.RoomViewmodel
+import app.stream.StreamPanel
 import app.room.RoomUiStateManager
 import app.i18n.Localization
 import app.utils.platformCallback
@@ -157,6 +159,7 @@ private class RailClicks(ui: RoomUiStateManager, viewmodel: RoomViewmodel, scope
         Unit
     }
     val managed = { ui.managedRoom.value = true }
+    val stream = { StreamPanel.open.value = !StreamPanel.open.value }
     val leave = { ui.askLeave.value = true }
     val more = { ui.railActionsExpanded.value = true }
 
@@ -185,11 +188,13 @@ fun RoomTabRow(modifier: Modifier = Modifier) {
     val statePlaylist by ui.tabCardSharedPlaylist.collectAsState()
     val statePrefs by ui.tabCardRoomPreferences.collectAsState()
     val more by ui.railActionsExpanded.collectAsState()
+    val streamOpen by StreamPanel.open.collectAsState()
     val chatSupported by viewmodel.protocol.supportsChat.collectAsState()
 
     val scope = rememberCoroutineScope()
     val clicks = remember(ui, viewmodel) { RailClicks(ui, viewmodel, scope) }
     val tabs = buildList {
+        if (!solo && playerIsReady) add(RailCell(Icons.Filled.Cast, "Transmissão", streamOpen, clicks.stream))
         if (!solo) add(RailCell(Icons.Filled.Groups, strings.roomCardTitleUserInfo, stateUserInfo, clicks.people))
         if (playerIsReady) add(RailCell(Icons.Filled.Tune, strings.roomCardTitleInRoomPrefs, statePrefs, clicks.prefs))
         add(RailCell(MoreGlyph, strings.roomRailMore, more, clicks.morePage))
@@ -310,6 +315,7 @@ fun RoomRail(modifier: Modifier = Modifier, horizontal: Boolean = false) {
     val managedRooms by viewmodel.protocol.supportsManagedRooms.collectAsState()
     val sharedPlaylists by viewmodel.protocol.supportsSharedPlaylists.collectAsState()
     val expanded by ui.railActionsExpanded.collectAsState()
+    val streamOpen by StreamPanel.open.collectAsState()
     val managing by ui.managedRoom.collectAsState()
     val leaving by ui.askLeave.collectAsState()
     LaunchedEffect(expanded, managing, leaving) {
@@ -369,6 +375,9 @@ fun RoomRail(modifier: Modifier = Modifier, horizontal: Boolean = false) {
     val scope = rememberCoroutineScope()
     val clicks = remember(ui, viewmodel) { RailClicks(ui, viewmodel, scope) }
     val panels = buildList {
+        if (!solo && playerIsReady) {
+            add(RailCell(Icons.Filled.Cast, "Transmissão", streamOpen, clicks.stream))
+        }
         if (playerIsReady) {
             add(RailCell(Icons.Filled.Tune, strings.roomCardTitleInRoomPrefs, statePrefs, clicks.prefs))
         }

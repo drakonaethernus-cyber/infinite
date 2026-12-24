@@ -246,6 +246,11 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
 
     val soloMode = remember { viewmodel.isSoloMode }
     val hasVideo by viewmodel.playerManager.hasVideo.collectAsState(initial = false)
+    val playerIsReady by viewmodel.playerManager.isPlayerReady.collectAsState()
+    val focusManager = LocalFocusManager.current
+    val roomDensity = LocalDensity.current
+    // Where the room box sits in the window. Read only by its press handler, never in composition.
+    val roomOrigin = remember { mutableStateOf(Offset.Zero) }
     val isInPipMode = viewmodel.uiState.collectPipFillsWindow()
     val pipFloats by viewmodel.uiState.hasEnteredPipMode.collectAsState()
     /* The platform hears each real change of the play state: one from this device, from another
@@ -319,14 +324,45 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
         // In portrait, the room's dark ground fills the space under the video.
         val ground = if (portrait) Modifier.background(videoPalette.ground) else Modifier
         // From no focus, the first arrow press lands on the main control: the add key or the play key.
-        Box(Modifier.fillMaxSize().then(ground).roomPointer(viewmodel.uiState, pointerHidden).mediaDropTarget(drop).arrowEntersAt(initialFocusRequester)) {
+        Box(
+            Modifier.fillMaxSize().then(ground).roomPointer(viewmodel.uiState, pointerHidden).mediaDropTarget(drop).arrowEntersAt(initialFocusRequester)
+                .onGloballyPositioned { roomOrigin.value = it.positionInWindow() }
+                .pointerInput(viewmodel) {
+                    // Presses only. Counting moves would restart the idle timer on every pointer event.
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (event.type == PointerEventType.Press) {
+                                viewmodel.uiState.noteHudActivity()
+                                event.changes.firstOrNull()?.let { viewmodel.uiState.pressAt(roomOrigin.value + it.position) }
+                            }
+                        }
+                    }
+                }
+                .then(
+                    if (!isInPipMode && !lockedMode) Modifier.pointerInput(viewmodel, playerIsReady) {
+                        detectTapGestures(onTap = {
+                            // While typing, a stray tap only closes the keyboard. Otherwise the
+                            // tap toggles the HUD. This detector sits on the ancestor of the
+                            // stage and the HUD, never on the HUD layer itself: a full-screen
+                            // pointer layer over the stage would swallow the taps of the stage
+                            // controls (Transmitir arquivo/link) composed under the HUD.
+                            val keyboardOpen = WindowInsets.ime.getBottom(roomDensity) > 0 || softKeyboardVisible()
+                            when {
+                                keyboardOpen -> focusManager.clearFocus(force = true)
+                                viewmodel.uiState.visibleHUD.value -> if (playerIsReady) viewmodel.uiState.visibleHUD.value = false
+                                else -> viewmodel.uiState.showHud()
+                            }
+                        })
+                    } else Modifier
+                )
+        ) {
             /* In portrait, the video layer takes the bounds of the stage. It keeps this place in the
              * composition in both layouts, so a rotation keeps the engine and its surface. */
             val videoBounds = if (portrait) Modifier.portraitStage(stripHeight) else Modifier.matchParentSize().padding(bottom = pictureLift(viewmodel.uiState, isInPipMode))
             Box(videoBounds.glassBackdropLayer(roomHazeState)) {
                 if (!hasVideo) RoomBackgroundArtwork(stage = portrait)
 
-                val playerIsReady by viewmodel.playerManager.isPlayerReady.collectAsState()
                 if (playerIsReady) {
                     /* The letterbox color behind the picture, black by default. The alpha keeps the
                      * surface composed while no video shows. The background comes after the alpha
@@ -746,38 +782,15 @@ private fun RoomHud(
     val isKeyboardOpen by rememberUpdatedState(WindowInsets.ime.getBottom(density) > 0 || softKeyboardVisible())
     HudAutoHide(viewmodel, isHUDVisible, isKeyboardOpen, hasVideo, portrait)
 
-    // Where the faded layer sits in the window. Read only by its press handler, never in composition.
-    val layerOrigin = remember { mutableStateOf(Offset.Zero) }
-    // The faded layer: the whole screen, or only the stage in portrait.
+    // The faded layer: the whole screen, or only the stage in portrait. It carries no pointer
+    // input of its own: the press observer and the tap toggle live on the room box, the ancestor
+    // of the stage and the HUD, so this layer never swallows the stage controls' taps.
     val layer = Modifier
         /* Modifier.alpha, not a graphicsLayer block. A graphicsLayer block would defer the state
          * read, but it keeps a full-screen offscreen layer under the whole HUD (glass surfaces
          * included) for the life of the room. alpha() clips to the layer and skips the layer at
          * 1f, which is the usual state. */
         .alpha(hudAlpha.value)
-        .then(
-            if (isHUDVisible) Modifier.pointerInput(playerIsReady) {
-                detectTapGestures(onTap = {
-                    // While typing, a stray tap only closes the keyboard. Otherwise the tap hides
-                    // the HUD.
-                    if (isKeyboardOpen) focusManager.clearFocus(force = true)
-                    else if (playerIsReady) ui.visibleHUD.value = false
-                })
-            } else Modifier
-        )
-        .pointerInput(Unit) {
-            // Presses only. Counting moves would restart the idle timer on every pointer event.
-            awaitPointerEventScope {
-                while (true) {
-                    val event = awaitPointerEvent(PointerEventPass.Initial)
-                    if (event.type == PointerEventType.Press) {
-                        ui.noteHudActivity()
-                        event.changes.firstOrNull()?.let { ui.pressAt(layerOrigin.value + it.position) }
-                    }
-                }
-            }
-        }
-        .onGloballyPositioned { layerOrigin.value = it.positionInWindow() }
         // The desktop talk key acts before any control can take it.
         .onPreviewKeyEvent { ui.noteHudActivity(); viewmodel.voiceKeyEvent(it) }
     val controls = Modifier.holdsHudWhileHovered(ui)
@@ -805,7 +818,8 @@ private fun RoomHud(
                 // While the controls are hidden, a thin line along the bottom edge shows the position.
                 if (hasVideo) StageProgressLine(Modifier.align(Alignment.BottomCenter)) { 1f - hudAlpha.value }
                 // The gesture layer covers the stage only, so the chat under it keeps its touches.
-                if (playerIsReady) RoomGestureInterceptor(modifier = Modifier.matchParentSize(), hiddenHudFocus = hiddenHudFocus, screenEdges = false)
+                // Without a video it stays off, so the stage controls keep their taps.
+                if (playerIsReady && hasVideo) RoomGestureInterceptor(modifier = Modifier.matchParentSize(), hiddenHudFocus = hiddenHudFocus, screenEdges = false)
             },
             tabs = { RoomTabRow() },
             main = { PortraitMainBox(viewmodel, soloMode, playerIsReady) },
@@ -844,7 +858,7 @@ private fun RoomHud(
     /* The gesture layer sits above the HUD. While the HUD is hidden, the gesture layer takes the
      * touches that would otherwise reach the hidden controls. While the HUD is visible, the
      * gesture layer attaches no pointer input. */
-    if (!portrait && playerIsReady) RoomGestureInterceptor(modifier = Modifier.fillMaxSize(), hiddenHudFocus = hiddenHudFocus)
+    if (!portrait && playerIsReady && hasVideo) RoomGestureInterceptor(modifier = Modifier.fillMaxSize(), hiddenHudFocus = hiddenHudFocus)
     // Above both: the notch strip beside an open keyboard. A stray thumb there closes the keyboard.
     KeyboardNotchShield(keyboardOpen = isKeyboardOpen)
 }

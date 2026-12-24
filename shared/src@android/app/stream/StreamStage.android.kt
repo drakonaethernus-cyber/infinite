@@ -7,7 +7,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -35,8 +34,9 @@ import org.webrtc.SurfaceViewRenderer
 import org.webrtc.VideoTrack
 
 /**
- * Palco Android da transmissão: dono escolhe arquivo local, link direto ou
- * Drive e transmite; os outros só assistem (botão "Assistir" pede com HELLO).
+ * Palco Android da transmissão: só vídeo e status. As opções (dono escolhe
+ * arquivo local, link direto ou Drive e transmite; os outros só assistem)
+ * abrem pelo ícone da barra da sala, via [StreamPanel].
  * Site qualquer (página de streaming) não entra: só arquivo/link direto.
  */
 @Composable
@@ -75,8 +75,12 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
         }
     }
     DisposableEffect(Unit) {
-        onDispose { streamer.release() }
+        onDispose {
+            StreamPanel.open.value = false
+            streamer.release()
+        }
     }
+    val panelOpen by StreamPanel.open.collectAsState()
 
     val filePicker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -120,40 +124,59 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
             verticalArrangement = Arrangement.Bottom,
         ) {
             Text(status)
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            ) {
-                if (iAmOwner) {
-                    if (!streaming) {
-                        SecondaryAction("Transmitir arquivo", onClick = {
-                            filePicker.launch(arrayOf("video/*"))
-                        })
-                        SecondaryAction("Transmitir link", onClick = { showLinkDialog = true })
-                    } else {
-                        SecondaryAction(if (playing) "Pausar" else "Play", onClick = {
-                            streamer.togglePlayPause()
-                            playing = streamer.isPlaying
-                        })
-                        SecondaryAction("-10s", onClick = { streamer.seekBy(-10_000) })
-                        SecondaryAction("+10s", onClick = { streamer.seekBy(10_000) })
-                        SecondaryAction("Parar", onClick = {
-                            streamer.stopStreaming()
-                            streaming = false
-                            playing = false
-                            status = "Transmissão parada"
-                        })
-                    }
-                } else if (track == null) {
-                    SecondaryAction("Assistir", onClick = { streamer.askToWatch() })
-                } else {
-                    SecondaryAction("Sair da transmissão", onClick = {
-                        streamer.stopWatching()
-                        status = "Aguardando transmissão"
-                    })
-                }
-            }
         }
+    }
+
+    if (panelOpen) {
+        AlertDialog(
+            onDismissRequest = { StreamPanel.open.value = false },
+            title = { Text("Transmissão") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(status)
+                    if (iAmOwner) {
+                        if (!streaming) {
+                            SecondaryAction("Transmitir arquivo", onClick = {
+                                StreamPanel.open.value = false
+                                filePicker.launch(arrayOf("video/*"))
+                            }, modifier = Modifier.fillMaxWidth())
+                            SecondaryAction("Transmitir link", onClick = {
+                                StreamPanel.open.value = false
+                                showLinkDialog = true
+                            }, modifier = Modifier.fillMaxWidth())
+                        } else {
+                            SecondaryAction(if (playing) "Pausar" else "Play", onClick = {
+                                streamer.togglePlayPause()
+                                playing = streamer.isPlaying
+                            }, modifier = Modifier.fillMaxWidth())
+                            SecondaryAction("-10s", onClick = { streamer.seekBy(-10_000) }, modifier = Modifier.fillMaxWidth())
+                            SecondaryAction("+10s", onClick = { streamer.seekBy(10_000) }, modifier = Modifier.fillMaxWidth())
+                            SecondaryAction("Parar", onClick = {
+                                streamer.stopStreaming()
+                                streaming = false
+                                playing = false
+                                status = "Transmissão parada"
+                                StreamPanel.open.value = false
+                            }, modifier = Modifier.fillMaxWidth())
+                        }
+                    } else if (remoteTrack == null) {
+                        SecondaryAction("Assistir", onClick = {
+                            streamer.askToWatch()
+                            StreamPanel.open.value = false
+                        }, modifier = Modifier.fillMaxWidth())
+                    } else {
+                        SecondaryAction("Sair da transmissão", onClick = {
+                            streamer.stopWatching()
+                            status = "Aguardando transmissão"
+                            StreamPanel.open.value = false
+                        }, modifier = Modifier.fillMaxWidth())
+                    }
+                }
+            },
+            confirmButton = {
+                SecondaryAction("Fechar", onClick = { StreamPanel.open.value = false })
+            },
+        )
     }
 
     if (showLinkDialog) {
