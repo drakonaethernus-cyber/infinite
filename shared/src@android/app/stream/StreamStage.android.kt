@@ -126,18 +126,18 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
             ) {
                 if (iAmOwner) {
                     if (!streaming) {
-                        SecondaryAction("Transmitir arquivo") {
+                        SecondaryAction("Transmitir arquivo"), onClick = {
                             filePicker.launch(arrayOf("video/*"))
                         }
-                        SecondaryAction("Transmitir link") { showLinkDialog = true }
+                        SecondaryAction("Transmitir link"), onClick = { showLinkDialog = true }
                     } else {
-                        SecondaryAction(if (playing) "Pausar" else "Play"), onClick = {
+                        SecondaryAction(if (playing) "Pausar" else "Play", onClick = {
                             streamer.togglePlayPause()
                             playing = streamer.isPlaying
                         }
-                        SecondaryAction("-10s") { streamer.seekBy(-10_000) }
-                        SecondaryAction("+10s") { streamer.seekBy(10_000) }
-                        SecondaryAction("Parar") {
+                        SecondaryAction("-10s"), onClick = { streamer.seekBy(-10_000) }
+                        SecondaryAction("+10s"), onClick = { streamer.seekBy(10_000) }
+                        SecondaryAction("Parar"), onClick = {
                             streamer.stopStreaming()
                             streaming = false
                             playing = false
@@ -145,9 +145,9 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
                         }
                     }
                 } else if (track == null) {
-                    SecondaryAction("Assistir") { streamer.askToWatch() }
+                    SecondaryAction("Assistir"), onClick = { streamer.askToWatch() }
                 } else {
-                    SecondaryAction("Sair da transmissão") {
+                    SecondaryAction("Sair da transmissão"), onClick = {
                         streamer.stopWatching()
                         status = "Aguardando transmissão"
                     }
@@ -172,7 +172,7 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
                 }
             },
             confirmButton = {
-                SecondaryAction("Transmitir") {
+                SecondaryAction("Transmitir"), onClick = {
                     val source = streamSourceFromLink(linkText)
                     if (source == null) {
                         status = "Esse link não é vídeo direto nem Drive. Site qualquer não dá nesta rodada."
@@ -185,7 +185,7 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
                 }
             },
             dismissButton = {
-                SecondaryAction("Cancelar") { showLinkDialog = false }
+                SecondaryAction("Cancelar"), onClick = { showLinkDialog = false }
             },
         )
     }
