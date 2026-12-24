@@ -52,8 +52,7 @@ class NullPlayerImpl(viewmodel: RoomViewmodel) : PlayerImpl(viewmodel, NullEngin
     override suspend fun changeSubtitleSize(newSize: Int) {}
     @Composable
     override fun VideoPlayer(modifier: Modifier, onPlayerReady: () -> Unit) {
-        LaunchedEffect(Unit) { onPlayerReady() }
-        Box(modifier, contentAlignment = Alignment.Center) { Text("Aguardando transmissão") }
+        app.stream.StreamStage(viewmodel, modifier, onPlayerReady)
     }
     override fun getEngineVolume(): Int = 100
     override fun setEngineVolume(percent: Int) {}

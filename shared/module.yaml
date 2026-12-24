@@ -100,6 +100,8 @@ dependencies@android:
   - $libs.conscrypt
   # The HTTP engine of Ktor on Android
   - $libs.ktor.client.okhttp
+  # Transmissão WebRTC (dono transmite, sala assiste)
+  - $libs.webrtc.android
 
 dependencies@ios:
   - $libs.ktor.client.darwin

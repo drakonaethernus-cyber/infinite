@@ -59,6 +59,8 @@ aboutlibraries = "15.3.0"
 # libmpv for Android. Its artifacts come from a static Maven repository on GitHub Pages, not
 # from Central. shared/module.yaml adds that repository.
 libmpvkt = "0.3.0"
+# WebRTC Android mantido (o org.webrtc:google-webrtc oficial morreu com o JCenter).
+webrtc = "150.7871.10"
 
 # Android Lint (tools/android-lint) follows the newest stable Android Gradle Plugin (9.5.3).
 androidLint = "32.5.3"
@@ -149,6 +151,7 @@ kiteaudio-output = { module = "io.github.yuroyami:kiteaudio-output", version.ref
 kiteaudio-input = { module = "io.github.yuroyami:kiteaudio-input", version.ref = "kiteaudio" }
 libmpvkt = { module = "io.github.yuroyami:libmpvkt", version.ref = "libmpvkt" }
 libmpvkt-view = { module = "io.github.yuroyami:libmpvkt-view", version.ref = "libmpvkt" }
+webrtc-android = { module = "io.github.webrtc-sdk:android", version.ref = "webrtc" }
 newpipe-extractor = { module = "com.github.TeamNewPipe:NewPipeExtractor", version.ref = "newpipeExtractor" }
 
 # Android Lint (tools/android-lint)

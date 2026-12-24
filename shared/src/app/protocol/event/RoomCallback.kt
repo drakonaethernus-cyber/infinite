@@ -127,6 +127,10 @@ class RoomCallback(val viewmodel: RoomViewmodel) : AbstractManager(viewmodel) {
 
     fun onChatReceived(chatter: String, chatmessage: String) {
         loggy("SYNCPLAY Protocol: chat from $chatter (${chatmessage.length} chars)")
+        if (chatmessage.startsWith(app.stream.StreamSignal.PREFIX)) {
+            app.stream.StreamBus.deliver(chatter, chatmessage)
+            return
+        }
         if (chatmessage.startsWith("INFINITE_PASS_CONTROL:")) {
             val parts = chatmessage.removePrefix("INFINITE_PASS_CONTROL:").split(":", limit = 2)
             if (parts.size == 2 && parts[0] == session.currentUsername) dispatcher.identifyAsOperator(parts[1])
