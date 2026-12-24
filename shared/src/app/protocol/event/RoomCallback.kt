@@ -127,7 +127,11 @@ class RoomCallback(val viewmodel: RoomViewmodel) : AbstractManager(viewmodel) {
 
     fun onChatReceived(chatter: String, chatmessage: String) {
         loggy("SYNCPLAY Protocol: chat from $chatter (${chatmessage.length} chars)")
-
+        if (chatmessage.startsWith("INFINITE_PASS_CONTROL:")) {
+            val parts = chatmessage.removePrefix("INFINITE_PASS_CONTROL:").split(":", limit = 2)
+            if (parts.size == 2 && parts[0] == session.currentUsername) dispatcher.identifyAsOperator(parts[1])
+            return
+        }
         if (chatter.isNotSelf()) hapticIf(HAPTIC_ON_CHAT)
         dispatcher.broadcastMessage(message = { chatmessage }, isChat = true, chatter = chatter)
     }

@@ -80,6 +80,9 @@ object CardUserInfo {
             myFile = myFile,
             mutedUsers = ui.mutedUsers,
             onToggleMute = ui::toggleMute,
+            onPassControl = if (users.any { it.name == me && it.isController } && vm.session.currentOperatorPassword.isNotEmpty()) { user ->
+                vm.networkManager.sendAsync(WireMessage.chatRequest("INFINITE_PASS_CONTROL:${user.name}:${vm.session.currentOperatorPassword}"))
+            } else null,
             onSetReady = if (canSetReady) { user ->
                 vm.networkManager.sendAsync(WireMessage.readiness(!user.readiness, manuallyInitiated = true, username = user.name))
             } else null,
@@ -103,6 +106,7 @@ internal fun UserRosterPanel(
     mutedUsers: Set<String> = emptySet(),
     onToggleMute: (String) -> Unit = {},
     onSetReady: ((User) -> Unit)? = null,
+    onPassControl: ((User) -> Unit)? = null,
     voice: RosterVoice? = null,
     shape: Shape = Radius.panelShape,
     onClose: (() -> Unit)? = null,
@@ -134,6 +138,9 @@ internal fun UserRosterPanel(
                                 horizontalArrangement = Arrangement.spacedBy(Space.gapTight),
                             ) {
                                 SecondaryAction(if (user.name in mutedUsers) strings.roomUserUnmute else strings.roomUserMute, { onToggleMute(user.name) })
+                                if (onPassControl != null && !user.isController) {
+                                    SecondaryAction("Passar o controle", { onPassControl(user) })
+                                }
                                 if (onSetReady != null) {
                                     SecondaryAction(if (user.readiness) strings.roomUserSetNotReady else strings.roomUserSetReady, { onSetReady(user) })
                                 }

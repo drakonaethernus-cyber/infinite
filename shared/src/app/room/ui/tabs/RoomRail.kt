@@ -245,7 +245,6 @@ fun RoomMorePage(modifier: Modifier, shape: Shape) {
             add(RailCell(Icons.Filled.PictureInPicture, strings.roomOverflowPip, onClick = clicks.pip))
         }
         if (!solo) add(RailCell(Icons.Filled.Share, strings.roomShareInvite, onClick = clicks.share))
-        if (!solo && managedRooms) add(RailCell(Icons.Filled.SupervisedUserCircle, strings.roomManagedRoom, onClick = clicks.managed))
         add(RailCell(Icons.AutoMirrored.Filled.Logout, strings.roomOverflowLeaveRoom, onClick = clicks.leave))
     }
     PanelFrame(title = strings.roomRailMore, modifier = modifier, shape = shape, onClose = { ui.toggleMorePage(false) }) {
@@ -394,9 +393,6 @@ fun RoomRail(modifier: Modifier = Modifier, horizontal: Boolean = false) {
             add(RailCell(Icons.Filled.PictureInPicture, strings.roomOverflowPip, onClick = clicks.pip))
         }
         if (!solo) add(RailCell(Icons.Filled.Share, strings.roomShareInvite, onClick = clicks.share))
-        if (!solo && managedRooms) {
-            add(RailCell(Icons.Filled.SupervisedUserCircle, strings.roomManagedRoom, onClick = clicks.managed))
-        }
         add(RailCell(Icons.AutoMirrored.Filled.Logout, strings.roomOverflowLeaveRoom, onClick = clicks.leave))
     }
     val more = RailCell(MoreGlyph, strings.roomRailMore, onClick = clicks.more)
