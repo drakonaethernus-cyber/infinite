@@ -131,7 +131,7 @@ actual fun StreamStage(viewmodel: RoomViewmodel, modifier: Modifier, onReady: ()
                         }
                         SecondaryAction("Transmitir link") { showLinkDialog = true }
                     } else {
-                        SecondaryAction(if (playing) "Pausar" else "Play") {
+                        SecondaryAction(if (playing) "Pausar" else "Play"), onClick = {
                             streamer.togglePlayPause()
                             playing = streamer.isPlaying
                         }
